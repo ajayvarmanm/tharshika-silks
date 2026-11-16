@@ -1,0 +1,161 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#6F1025">
+    <meta name="description" content="Tharshika Silks — premium traditional textiles in Uchipuli, serving families across Ramnad and Rameswaram.">
+    <title>{% block title %}Tharshika Silks — Tradition Woven Beautifully{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'store/css/tharshika.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="site-loader" id="siteLoader">
+        <div class="loader-mark">TS</div>
+        <div class="loader-line"><span></span></div>
+        <p>தர்ஷிகா சில்க்ஸ்</p>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="topline">
+            <div class="container topline-inner">
+                <span><i class="fa-solid fa-location-dot"></i> Uchipuli · Ramanathapuram</span>
+                <span><i class="fa-regular fa-clock"></i> 7 AM – 10 PM · Open Daily</span>
+                <span class="topline-right">Family-owned textile house</span>
+            </div>
+        </div>
+
+        <nav class="navbar container">
+            <a class="brand" href="{% url 'store:home' %}"
+   aria-label="Tharshika Silks home">
+
+    <img src="{% static 'store/images/navlogo.png' %}"
+         alt="Tharshika Silks">
+
+    <span class="brand-name">தர்ஷிகா சில்க்ஸ்</span>
+
+</a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="{% url 'store:home' %}">Home</a>
+                <a href="{% url 'store:collections' %}">Collections</a>
+                <a href="{% url 'store:offers' %}">Offers</a>
+                <!-- <a href="{% url 'store:home' %}#our-story">Our Story</a> -->
+                <a href="{% url 'store:contact' %}">Visit Us</a>
+                <a class="nav-whatsapp" href="https://wa.me/{{ store.whatsapp_number|default:'' }}" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-pattern"></div>
+        <div class="container footer-grid">
+            <div>
+                <div class="footer-brand">தர்ஷிகா சில்க்ஸ்</div>
+                <div class="footer-name">THARSHIKA SILKS</div>
+                <p class="footer-copy">Tradition woven beautifully — serving families in Uchipuli, Ramnad and travellers on their Rameswaram journey.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="{% url 'store:collections' %}">Collections</a>
+                <a href="{% url 'store:offers' %}">Offers</a>
+                <a href="{% url 'store:home' %}#our-story">Our Story</a>
+            </div>
+            <div>
+                <h4>Visit</h4>
+                <p>{{ store.address|default:"Uchipuli, Ramanathapuram, Tamil Nadu" }}</p>
+                <p>{{ store.opening_hours|default:"7:00 AM – 10:00 PM · Open Daily" }}</p>
+                {% if store.maps_direction_url %}
+                <a href="{{ store.maps_direction_url }}" target="_blank" rel="noopener">Get Directions <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                {% endif %}
+            </div>
+            <div>
+                <h4>Connect</h4>
+                {% if store.phone %}<a href="tel:{{ store.phone }}">Call {{ store.phone }}</a>{% endif %}
+                {% if store.whatsapp_number %}<a href="https://wa.me/{{ store.whatsapp_number }}" target="_blank" rel="noopener">WhatsApp Us</a>{% endif %}
+                <div class="social-row">
+                    {% if store.instagram_url %}<a href="{{ store.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>{% endif %}
+                    {% if store.facebook_url %}<a href="{{ store.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>{% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© {% now "Y" %} Tharshika Silks. All rights reserved.</span>
+            <span>Uchipuli · Tamil Nadu</span>
+        </div>
+    </footer>
+
+    <div class="mobile-actions">
+        {% if store.phone %}<a href="tel:{{ store.phone }}"><i class="fa-solid fa-phone"></i><span>Call</span></a>{% endif %}
+        {% if store.whatsapp_number %}<a href="https://wa.me/{{ store.whatsapp_number }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>{% endif %}
+        {% if store.maps_direction_url %}<a href="{{ store.maps_direction_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow"></i><span>Directions</span></a>{% endif %}
+    </div>
+{% if store.whatsapp_number %}
+<div class="whatsapp-widget" id="whatsappWidget">
+
+    <div class="whatsapp-popup" id="whatsappPopup">
+        <div class="whatsapp-popup-header">
+            <div class="whatsapp-avatar">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+
+            <div class="whatsapp-heading">
+                <strong>Tharshika Silks</strong>
+                <small>Typically replies shortly</small>
+            </div>
+
+            <button type="button" id="closeWhatsapp"
+                    aria-label="Close WhatsApp popup">
+                &times;
+            </button>
+        </div>
+
+        <div class="whatsapp-popup-body">
+            <p><strong>வணக்கம்!</strong> Welcome to Tharshika Silks!</p>
+            <p>How can we help you today? Are you looking for sarees,
+            traditional wear or our latest collections?</p>
+        </div>
+
+        <a class="whatsapp-chat-btn"
+           href="https://wa.me/{{ store.whatsapp_number }}?text=Vanakkam%21%20I%20visited%20Tharshika%20Silks%20website.%20I%20would%20like%20to%20know%20about%20your%20collections%2C%20latest%20prices%20and%20availability."
+           target="_blank"
+           rel="noopener noreferrer">
+            Start Chat <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <a class="floating-whatsapp"
+       href="https://wa.me/{{ store.whatsapp_number }}?text=Vanakkam%21%20I%20visited%20Tharshika%20Silks%20website.%20I%20would%20like%20to%20know%20about%20your%20collections."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with Tharshika Silks on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-pulse"></span>
+    </a>
+
+</div>
+{% endif %}
+    <button class="back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="{% static 'store/js/tharshika.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

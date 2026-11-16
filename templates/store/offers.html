@@ -1,0 +1,375 @@
+
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Offers & Yatra Combos | Tharshika Silks{% endblock %}
+
+{% block content %}
+
+<!-- Offers Hero -->
+
+<section class="offers-hero">
+    <div class="offers-hero-inner">
+
+        <!-- Left: Static content -->
+        <div class="offers-hero-content">
+
+            <div class="offers-hero-label">
+                <i class="fa-solid fa-gift"></i>
+                <span>SPECIAL OFFERS</span>
+            </div>
+
+            <h1>
+                Offers made for
+                <br>
+                <em>special moments.</em>
+            </h1>
+
+            <div class="offers-hero-divider">
+                <span></span> ✧ ❖ ✧ <span></span>
+            </div>
+
+            <div class="offers-highlights">
+                <div>
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Exclusive<br>Deals</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-gift"></i>
+                    <span>Combo<br>Offers</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-percent"></i>
+                    <span>Seasonal<br>Savings</span>
+                </div>
+            </div>
+            
+<a href="#special-offers" class="offers-hero-cta">
+    <span>Discover Your Offers</span>
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
+
+
+        </div>
+
+        <!-- Right: Dynamic admin offer posters -->
+        <div class="offers-hero-slider" id="offersHeroSlider">
+
+            {% for offer in hero_offers %}
+                {% if offer.image %}
+                <div class="offers-hero-slide {% if forloop.first %}active{% endif %}">
+                    <img
+                        src="{{ offer.image.url }}"
+                        alt="{{ offer.title }}"
+                        {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                    >
+                    <div class="offers-slide-caption">
+                        <span>THARSHIKA SILKS</span>
+                        <h2>{{ offer.title }}</h2>
+                        {% if offer.subtitle %}
+                            <p>{{ offer.subtitle }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            {% empty %}
+                <div class="offers-hero-empty">
+                    <i class="fa-solid fa-image"></i>
+                    <h2>New Offers Coming Soon</h2>
+                    <p>Visit us or contact our store for current offers.</p>
+                </div>
+            {% endfor %}
+
+            <div class="offers-slider-indicators"
+                 id="offersSliderIndicators"></div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!-- Special Offers - Gift Reveal Experience -->
+<section id="special-offers" class="section-pad section-ivory offers-gift-section">
+    <div class="container">
+
+        <div class="section-heading centered">
+            <div class="eyebrow">
+                <span></span> SPECIAL SURPRISES <span></span>
+            </div>
+
+            <h2>
+                A little gift.
+                <em>A special surprise.</em>
+            </h2>
+
+            <p>
+                Open a gift and discover our latest offers at Tharshika Silks.
+            </p>
+        </div>
+
+        <div class="offer-gift-grid">
+
+            {% for offer in offers %}
+
+            <article class="offer-gift-card" data-offer-card>
+
+                <!-- Gift Wrapped State -->
+                <button
+                    type="button"
+                    class="gift-closed"
+                    aria-label="Open {{ offer.title }}"
+                    aria-expanded="false"
+                >
+                    <span class="gift-sparkle sparkle-one">✦</span>
+                    <span class="gift-sparkle sparkle-two">✧</span>
+                    <span class="gift-sparkle sparkle-three">✦</span>
+
+                    <span class="gift-box">
+                        <span class="gift-lid">
+                            <span class="gift-bow"></span>
+                        </span>
+
+                        <span class="gift-body">
+    <span class="gift-ribbon-vertical"></span>
+    <span class="gift-ribbon-horizontal"></span>
+
+    <img
+        src="{% static 'store/images/navlogo.png' %}"
+        alt="Tharshika Silks Logo"
+        class="gift-brand-logo"
+    >
+</span>
+                    </span>
+
+                    <span class="gift-open-text">
+                        <strong>A SPECIAL GIFT</strong>
+                        <small>Tap to reveal your surprise</small>
+                    </span>
+                </button>
+
+                <!-- Revealed Offer -->
+                <div class="gift-revealed" aria-hidden="true">
+
+                    <button
+                        type="button"
+                        class="gift-close"
+                        aria-label="Close offer"
+                    >
+                        &times;
+                    </button>
+
+                    {% if offer.image %}
+                        <img
+                            class="gift-offer-image"
+                            src="{{ offer.image.url }}"
+                            alt="{{ offer.title }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="offer-placeholder offer-a"></div>
+                    {% endif %}
+
+                    <div class="gift-offer-content">
+
+                        <span class="gift-offer-label">
+                            A GIFT FROM THARSHIKA SILKS
+                        </span>
+
+                        <h3>{{ offer.title }}</h3>
+
+                        {% if offer.subtitle %}
+                            <p>{{ offer.subtitle }}</p>
+                        {% endif %}
+
+                        {% if offer.description %}
+                            <p>{{ offer.description }}</p>
+                        {% endif %}
+
+                        {% if offer.valid_until %}
+                            <small>
+                                Valid until:
+                                {{ offer.valid_until|date:"d M Y" }}
+                            </small>
+                        {% endif %}
+
+                        {% if store.whatsapp_number %}
+                            <a
+                                class="btn btn-maroon wide-btn"
+                                href="https://wa.me/{{ store.whatsapp_number }}?text=Hi%20Tharshika%20Silks,%20I%20would%20like%20to%20know%20more%20about%20{{ offer.title|urlencode }}."
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                <i class="fa-brands fa-whatsapp"></i>
+                                Enquire Now
+                            </a>
+                        {% endif %}
+
+                    </div>
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty-state">
+                <h2>புதிய சலுகைகள் விரைவில்!</h2>
+                <p>
+                    New surprises are coming soon.
+                    Please contact us for current offers.
+                </p>
+
+                {% if store.whatsapp_number %}
+                    <a
+                        class="btn btn-maroon"
+                        href="https://wa.me/{{ store.whatsapp_number }}?text=Hi%20Tharshika%20Silks,%20please%20share%20your%20latest%20offers."
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Ask About Offers
+                    </a>
+                {% endif %}
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Rameswaram Yatra Combos -->
+<section class="traveller section-pad">
+
+    <div class="container">
+
+        <div class="section-heading centered">
+
+            <div class="eyebrow">
+                <span></span> RAMESWARAM YATRA <span></span>
+            </div>
+
+            <h2>
+                Travel light.
+                <em>Arrive prepared.</em>
+            </h2>
+
+            <p>
+                Traditional essentials bundled for pilgrims and travellers.
+            </p>
+
+        </div>
+
+
+        <div class="combo-grid">
+
+            {% for combo in combos %}
+
+            <article class="combo-card reveal">
+
+                <!-- Combo Image -->
+                <div class="combo-image">
+
+                    {% if combo.image %}
+                        <img
+                            src="{{ combo.image.url }}"
+                            alt="{{ combo.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="combo-placeholder"></div>
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Combo Information -->
+                <div class="combo-copy">
+
+                    <span>YATRA COMBO</span>
+
+                    <h3>{{ combo.name }}</h3>
+
+                    {% if combo.description %}
+                        <p>{{ combo.description }}</p>
+                    {% endif %}
+
+
+                    <!-- Included Items -->
+                    {% if combo.items %}
+                    <ul>
+                        {% for item in combo.items.splitlines %}
+                            {% if item %}
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                {{ item }}
+                            </li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+
+                    <!-- Hybrid Pricing -->
+                    <div class="product-price">
+                        <strong>{{ combo.pricing_display }}</strong>
+                    </div>
+
+
+                    <!-- WhatsApp Enquiry -->
+                    {% if store.whatsapp_number %}
+                    <a
+                        class="btn btn-gold wide-btn"
+                        href="https://wa.me/{{ store.whatsapp_number }}?text=Hi%20Tharshika%20Silks,%20I%20am%20interested%20in%20the%20Yatra%20Combo:%20{{ combo.name|urlencode }}.%20Please%20share%20the%20latest%20price%20and%20availability."
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Enquire on WhatsApp
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty-state">
+
+                <h2>யாத்திரை தொகுப்புகள் விரைவில்!</h2>
+
+                <p>
+                    Our traditional travel essentials will be updated soon.
+                    Contact us for current availability.
+                </p>
+
+                {% if store.whatsapp_number %}
+                <a
+                    class="btn btn-maroon"
+                    href="https://wa.me/{{ store.whatsapp_number }}?text=Hi%20Tharshika%20Silks,%20please%20share%20your%20Yatra%20Combo%20details."
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Enquire on WhatsApp
+                </a>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

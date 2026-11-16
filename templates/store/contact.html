@@ -1,0 +1,177 @@
+
+{% extends "store/base.html" %}
+
+{% block title %}Visit Tharshika Silks | Uchipuli{% endblock %}
+
+{% block content %}
+
+<!-- CONTACT HERO -->
+<section class="contact-hero">
+
+    <div class="contact-hero-inner">
+
+        <div class="contact-hero-content">
+
+            <div class="contact-hero-eyebrow">
+                <span></span>
+                VISIT THARSHIKA SILKS
+            </div>
+
+            <h1>
+                Come see it.
+                <br>
+                <em>Feel the fabric.</em>
+            </h1>
+
+            <p>
+                Visit our store, explore our collections, get expert guidance
+                and experience the quality in person.
+            </p>
+
+            <!-- Store Highlights -->
+            <div class="contact-hero-details">
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <span>
+                        Uchipuli,<br>
+                        Ramanathapuram
+                    </span>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <span>
+                        7 AM – 10 PM<br>
+                        Open Daily
+                    </span>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <span>
+                        Silks · Cottons<br>
+                        Traditional Wear
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- END CONTACT HERO -->
+
+
+<!-- FIND US SECTION -->
+<section class="section-pad contact-find-section">
+
+    <div class="container">
+
+        <div class="visit-grid contact-grid">
+
+            <div class="visit-copy">
+
+                <div class="eyebrow">
+                    <span></span> FIND US
+                </div>
+
+                <h2>
+                    Your next favourite textile
+                    <br>
+                    <em>may be closer than you think.</em>
+                </h2>
+
+                <div class="visit-details">
+
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>
+                            <b>Address</b>
+                            {{ store.address|default:"Uchipuli, Ramanathapuram, Tamil Nadu" }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <i class="fa-regular fa-clock"></i>
+                        <span>
+                            <b>Hours</b>
+                            {{ store.opening_hours|default:"7:00 AM – 10:00 PM · Open Daily" }}
+                        </span>
+                    </div>
+
+                    {% if store.phone %}
+                    <div>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>
+                            <b>Call</b>
+                            <a href="tel:{{ store.phone }}">
+                                {{ store.phone }}
+                            </a>
+                        </span>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="hero-actions">
+
+                    {% if store.maps_direction_url %}
+                    <a class="btn btn-maroon"
+                       href="{{ store.maps_direction_url }}"
+                       target="_blank"
+                       rel="noopener">
+                        Get Directions
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    {% endif %}
+
+                    {% if store.whatsapp_number %}
+                    <a class="btn btn-outline-maroon"
+                       href="https://wa.me/{{ store.whatsapp_number }}"
+                       target="_blank"
+                       rel="noopener">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        WhatsApp
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="map-wrap">
+
+                {% if store.maps_embed_url %}
+                <iframe
+                    src="{{ store.maps_embed_url }}"
+                    loading="lazy"
+                    allowfullscreen
+                    title="Tharshika Silks map">
+                </iframe>
+                {% else %}
+                <div class="map-placeholder">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Add Google Maps Embed</span>
+                    <small>Admin → Store Settings</small>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- END FIND US -->
+
+{% endblock %}

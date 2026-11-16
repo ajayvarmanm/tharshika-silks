@@ -1,0 +1,158 @@
+
+{% extends "store/base.html" %}
+
+{% block title %}{{ product.name }} | Tharshika Silks{% endblock %}
+
+{% block content %}
+
+<section class="product-detail section-pad">
+    <div class="container detail-grid">
+
+        <!-- Product Image -->
+        <div class="detail-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="product-placeholder product-p1"></div>
+            {% endif %}
+        </div>
+
+        <!-- Product Information -->
+        <div class="detail-copy">
+
+            <div class="eyebrow">
+                <span></span>
+                {{ product.get_fabric_type_display|upper }}
+            </div>
+
+            <h1>{{ product.name }}</h1>
+
+            <!-- Hybrid Pricing -->
+            <div class="detail-price">
+                <strong>{{ product.pricing_display }}</strong>
+            </div>
+
+            {% if product.description %}
+                <p>{{ product.description }}</p>
+            {% else %}
+                <p>
+                    A thoughtfully selected traditional textile
+                    from the Tharshika collection.
+                </p>
+            {% endif %}
+
+            <div class="detail-specs">
+                <div>
+                    <small>FABRIC</small>
+                    <strong>{{ product.get_fabric_type_display }}</strong>
+                </div>
+
+                <div>
+                    <small>AVAILABILITY</small>
+                    <strong>Contact us for latest availability</strong>
+                </div>
+            </div>
+
+            <!-- WhatsApp Enquiry -->
+            {% if store.whatsapp_number %}
+            <a
+                class="btn btn-gold wide-btn"
+                href="https://wa.me/{{ store.whatsapp_number }}?text=Hi%20Tharshika%20Silks,%20I%20am%20interested%20in%20{{ product.name|urlencode }}.%20Please%20share%20the%20latest%20price,%20available%20colours%20and%20stock%20availability."
+                target="_blank"
+                rel="noopener"
+            >
+                <i class="fa-brands fa-whatsapp"></i>
+                Enquire on WhatsApp
+            </a>
+            {% endif %}
+
+            <a class="text-link" href="{% url 'store:collections' %}">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to collections
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Similar Products -->
+{% if similar_products %}
+
+<section class="section-pad section-ivory">
+    <div class="container">
+
+        <div class="section-heading split-heading">
+            <div>
+                <div class="eyebrow">
+                    <span></span> YOU MAY ALSO LIKE
+                </div>
+
+                <h2>
+                    More from this <em>collection.</em>
+                </h2>
+            </div>
+        </div>
+
+        <div class="product-grid">
+
+            {% for p in similar_products %}
+
+            <article class="product-card reveal">
+
+                <a href="{{ p.get_absolute_url }}" class="product-image">
+
+                    {% if p.image %}
+                        <img
+                            src="{{ p.image.url }}"
+                            alt="{{ p.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="product-placeholder product-p{{ forloop.counter }}"></div>
+                    {% endif %}
+
+                </a>
+
+                <div class="product-info">
+
+                    <span class="product-meta">
+                        {{ p.get_fabric_type_display }}
+                    </span>
+
+                    <h3>
+                        <a href="{{ p.get_absolute_url }}">
+                            {{ p.name }}
+                        </a>
+                    </h3>
+
+                    <!-- Hybrid Pricing -->
+                    <div class="product-price">
+                        <strong>{{ p.pricing_display }}</strong>
+                    </div>
+
+                    {% if store.whatsapp_number %}
+                    <a
+                        class="product-enquiry-link"
+                        href="https://wa.me/{{ store.whatsapp_number }}?text=Hi%20Tharshika%20Silks,%20I%20am%20interested%20in%20{{ p.name|urlencode }}.%20Please%20share%20the%20latest%20price%20and%20availability."
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Enquire Now
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+{% endif %}
+
+{% endblock %}

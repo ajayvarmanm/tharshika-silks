@@ -1,0 +1,484 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Tharshika Silks | Premium Traditional Textiles in Uchipuli{% endblock %}
+
+{% block content %}
+
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+    <div class="hero-ornament hero-ornament-a"></div>
+    <div class="hero-ornament hero-ornament-b"></div>
+
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <div class="eyebrow hero-eyebrow"><span></span> A FAMILY TEXTILE HOUSE · UCHIPULI</div>
+
+            <h1>
+                <span class="tamil-display">பாரம்பரியம் தொடரட்டும்.</span>
+                <span class="hero-title">Tradition<br><em>Woven</em> Beautifully.</span>
+            </h1>
+
+            <p class="hero-description">
+                Premium silks, traditional wear and everyday essentials —
+                thoughtfully chosen for families across Ramnad.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-gold" href="{% url 'store:collections' %}">
+                    Explore Collections <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                {% if store.whatsapp_number %}
+                <a class="btn btn-outline-light" href="https://wa.me/{{ store.whatsapp_number }}" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="hero-signature">
+                <span class="signature-line"></span>
+                <span>Uchipuli · Ramanathapuram</span>
+            </div>
+        </div>
+<!-- <div class="hero-image"></div> -->
+        <div class="hero-visual">
+            <div class="hero-frame">
+                <div class="hero-image">
+                    <img
+                        src="{% static 'store/images/hero-right.png' %}"
+                        alt="Tharshika Silks traditional saree collection"
+                        class="hero-right-image"
+                        loading="lazy">
+                </div>
+            </div>
+        </div>
+            <!-- <div class="hero-seal">
+                <span>THARSHIKA</span>
+                <strong>SILKS</strong>
+                <small>EST. · UCHIPULI</small>
+            </div>
+        </div>  -->
+    </div>
+
+    <div class="hero-scroll"><span></span> Scroll to discover</div>
+</section>
+
+<section class="trust-strip">
+    <div class="container trust-grid">
+        <div><i class="fa-solid fa-house"></i><span><b>Family Owned</b><small>Built on local trust</small></span></div>
+        <div><i class="fa-solid fa-location-dot"></i><span><b>Uchipuli</b><small>Easy to find & visit</small></span></div>
+        <div><i class="fa-regular fa-clock"></i><span><b>7 AM – 10 PM</b><small>Open every day</small></span></div>
+        <div><i class="fa-solid fa-wallet"></i><span><b>UPI · Cash </b><small>Simple, transparent payments</small></span></div>
+    </div>
+</section>
+
+<section class="story section-pad" id="our-story">
+    <div class="container story-grid">
+        <div class="story-image-wrap reveal">
+            <div class="story-image">
+    <img
+        src="{% static 'store/images/shop-front.png' %}"
+        alt="Tharshika Silks shop exterior"
+    >
+</div>
+            <div class="story-stamp">LOCAL<br><b>TRUST</b></div>
+        </div>
+        <div class="story-copy reveal">
+            <div class="eyebrow"><span></span> OUR STORY</div>
+            <h2>More than a textile store.<br><em>A part of the community.</em></h2>
+            <p>
+                Tharshika Silks is a family-owned textile destination in Uchipuli,
+                bringing together traditional textiles, everyday essentials and
+                honest family pricing under one roof.
+            </p>
+            <p>
+                From wedding sarees to everyday cottons and traditional men's wear,
+                every collection is chosen with the families of Ramnad in mind.
+            </p>
+            <a class="text-link" href="{% url 'store:contact' %}">Visit our store <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="collections section-pad section-ivory">
+    <div class="container">
+        <div class="section-heading centered reveal">
+            <div class="eyebrow"><span></span> DISCOVER <span></span></div>
+            <h2>Collections made for <em>every occasion.</em></h2>
+            <p>From celebrations to everyday comfort, find something that feels unmistakably yours.</p>
+        </div>
+
+        <div class="collection-grid">
+            {% for category in categories %}
+            <a class="collection-card reveal" href="{% url 'store:collections' %}?category={{ category.slug }}">
+                {% if category.image %}
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}" loading="lazy">
+                {% else %}
+                    <div class="collection-placeholder collection-{{ forloop.counter }}"></div>
+                {% endif %}
+                <div class="collection-overlay"></div>
+                <div class="collection-content">
+                    <span>0{{ forloop.counter }}</span>
+                    <h3>{{ category.name }}</h3>
+                    <p>{{ category.short_description }}</p>
+                    <b>Explore <i class="fa-solid fa-arrow-right"></i></b>
+                </div>
+            </a>
+            {% empty %}
+            <a class="collection-card reveal" href="{% url 'store:collections' %}">
+                <div class="collection-placeholder collection-1"></div>
+                <div class="collection-overlay"></div>
+                <div class="collection-content"><span>01</span><h3>Women's Silks</h3><p>Timeless elegance</p><b>Explore <i class="fa-solid fa-arrow-right"></i></b></div>
+            </a>
+            <a class="collection-card reveal" href="{% url 'store:collections' %}">
+                <div class="collection-placeholder collection-2"></div>
+                <div class="collection-overlay"></div>
+                <div class="collection-content"><span>02</span><h3>Men's Traditional</h3><p>Classic South Indian style</p><b>Explore <i class="fa-solid fa-arrow-right"></i></b></div>
+            </a>
+            <a class="collection-card reveal" href="{% url 'store:collections' %}">
+                <div class="collection-placeholder collection-3"></div>
+                <div class="collection-overlay"></div>
+                <div class="collection-content"><span>03</span><h3>Kids Ethnic Wear</h3><p>Little traditions</p><b>Explore <i class="fa-solid fa-arrow-right"></i></b></div>
+            </a>
+            <a class="collection-card reveal" href="{% url 'store:collections' %}">
+                <div class="collection-placeholder collection-4"></div>
+                <div class="collection-overlay"></div>
+                <div class="collection-content"><span>04</span><h3>Everyday Cotton</h3><p>Comfort, beautifully woven</p><b>Explore <i class="fa-solid fa-arrow-right"></i></b></div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="curated section-pad">
+    <div class="container">
+        <div class="section-heading split-heading reveal">
+            <div>
+                <div class="eyebrow"><span></span> CURATED FOR YOU</div>
+                <h2>Pieces worth <em>remembering.</em></h2>
+            </div>
+            <a class="text-link" href="{% url 'store:collections' %}">View all collections <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        
+<div class="product-grid">
+    {% for product in featured_products %}
+    <article class="product-card reveal">
+
+        <a href="{{ product.get_absolute_url }}" class="product-image">
+
+            {% if product.image %}
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}"
+                    loading="lazy"
+                >
+            {% else %}
+                <div class="product-placeholder product-p{{ forloop.counter }}"></div>
+            {% endif %}
+
+            <span class="product-view">
+                View Details
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </span>
+
+        </a>
+
+        <div class="product-info">
+
+            <span class="product-meta">
+                {{ product.get_fabric_type_display }}
+            </span>
+
+            <h3>
+                <a href="{{ product.get_absolute_url }}">
+                    {{ product.name }}
+                </a>
+            </h3>
+
+            <div class="product-price">
+                <strong>{{ product.pricing_display }}</strong>
+            </div>
+
+            {% if store.whatsapp_number %}
+            <a
+                class="product-enquiry-link"
+                href="https://wa.me/{{ store.whatsapp_number }}?text=Hi%20Tharshika%20Silks,%20I%20am%20interested%20in%20{{ product.name|urlencode }}.%20Please%20share%20the%20latest%20price%20and%20availability."
+                target="_blank"
+                rel="noopener"
+            >
+                <i class="fa-brands fa-whatsapp"></i>
+                Enquire Now
+            </a>
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    {% empty %}
+
+    {% for i in "123456" %}
+    <article class="product-card reveal">
+        <a href="{% url 'store:collections' %}" class="product-image">
+            <div class="product-placeholder product-p{{ forloop.counter }}"></div>
+            <span class="product-view">
+                Explore <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+
+        <div class="product-info">
+            <span class="product-meta">THARSHIKA EDIT</span>
+            <h3>Premium Traditional Collection</h3>
+            <div class="product-price">
+                <strong>Enquire</strong>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+
+    {% endfor %}
+</div>
+
+    </div>
+</section>
+
+<section class="promise section-pad dark-section">
+    <div class="container">
+        <div class="section-heading centered reveal">
+            <div class="eyebrow gold">
+    <span></span> THE THARSHIKA PROMISE <span></span>
+</div>
+
+<h2>
+    We don't just sell fabric.<br>
+    <em>We care what you take home.</em>
+</h2>
+        </div>
+        <div class="promise-grid">
+            <div class="promise-card reveal"><span>01</span><i class="fa-solid fa-feather-pointed"></i><h3>Fabric Quality</h3><p>Carefully selected textiles chosen for feel, comfort and lasting value.</p></div>
+            <div class="promise-card reveal"><span>02</span><i class="fa-solid fa-palette"></i><h3>Colour & Finish</h3><p>Thoughtful selection of colours and finishes for everyday and special occasions.</p></div>
+            <div class="promise-card reveal"><span>03</span><i class="fa-solid fa-hands"></i><h3>Traditional Craft</h3><p>A collection rooted in the textures, silhouettes and traditions of South India.</p></div>
+            <div class="promise-card reveal"><span>04</span><i class="fa-solid fa-handshake"></i><h3>Honest Guidance</h3><p>Friendly support and clear information to help you choose the right fabric with confidence.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="traveller section-pad">
+    <div class="container traveller-card reveal">
+        <div class="traveller-art"></div>
+        <div class="traveller-copy">
+            <div class="eyebrow gold"><span></span> FOR THE RAMESWARAM JOURNEY</div>
+            <h2>On your way to<br><em>Rameswaram?</em></h2>
+            <p>Forgot a dhoti, angavastram or bath towel for your yatra? Pick up traditional essentials without the usual last-minute search.</p>
+            <a class="btn btn-gold" href="{% url 'store:offers' %}">Explore Yatra Combos <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="traveller-badge"><span>YATRA</span><strong>ESSENTIALS</strong><small>READY WHEN YOU ARE</small></div>
+    </div>
+</section>
+
+<section class="offers section-pad section-ivory">
+    <div class="container">
+        <div class="section-heading split-heading reveal">
+            <div>
+                <div class="eyebrow"><span></span> SEASONAL EDIT</div>
+                <h2>Special moments deserve<br><em>something special.</em></h2>
+            </div>
+            <a class="text-link" href="{% url 'store:offers' %}">See all offers <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="offer-grid">
+            {% for offer in offers %}
+            <article class="offer-card reveal">
+                {% if offer.image %}<img src="{{ offer.image.url }}" alt="{{ offer.title }}" loading="lazy">{% else %}<div class="offer-placeholder"></div>{% endif %}
+                <div class="offer-content"><span>LIMITED EDIT</span><h3>{{ offer.title }}</h3><p>{{ offer.subtitle }}</p><a href="{% url 'store:offers' %}">Discover offer <i class="fa-solid fa-arrow-right"></i></a></div>
+            </article>
+            {% empty %}
+            <article class="offer-card reveal"><div class="offer-placeholder offer-a"></div><div class="offer-content"><span>FESTIVAL</span><h3>Celebrate in tradition.</h3><p>Seasonal collections curated for your family's special moments.</p><a href="{% url 'store:collections' %}">Explore <i class="fa-solid fa-arrow-right"></i></a></div></article>
+            <article class="offer-card reveal"><div class="offer-placeholder offer-b"></div><div class="offer-content"><span>WEDDINGS</span><h3>Made for the big day.</h3><p>Traditional sarees, men's wear and family essentials.</p><a href="{% url 'store:collections' %}">Explore <i class="fa-solid fa-arrow-right"></i></a></div></article>
+            <article class="offer-card reveal"><div class="offer-placeholder offer-c"></div><div class="offer-content"><span>FAMILY</span><h3>Everyday, beautifully.</h3><p>Comfortable cottons and essentials for the whole family.</p><a href="{% url 'store:collections' %}">Explore <i class="fa-solid fa-arrow-right"></i></a></div></article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if testimonials %}
+<section class="reviews section-pad">
+
+    <!-- Decorative Corner Images -->
+    <img
+        src="{% static 'store/images/review-temple.png' %}"
+        class="review-decoration review-temple"
+        alt=""
+        aria-hidden="true"
+    >
+
+    <img
+        src="{% static 'store/images/review-silk-top.png' %}"
+        class="review-decoration review-silk-top"
+        alt=""
+        aria-hidden="true"
+    >
+
+    <img
+        src="{% static 'store/images/review-silk-bottom.png' %}"
+        class="review-decoration review-silk-bottom"
+        alt=""
+        aria-hidden="true"
+    >
+
+    <img
+        src="{% static 'store/images/logo.webp' %}"
+        class="review-decoration review-jasmine"
+        alt=""
+        aria-hidden="true"
+    >
+
+    <div class="container">
+
+        <div class="section-heading centered reveal">
+            <div class="eyebrow">
+                <span></span> FROM OUR FAMILIES <span></span>
+            </div>
+            <h2>Trusted by generations,<br>
+                <em>loved by families.</em>
+            </h2>
+        </div>
+
+        <div class="reviews-layout">
+
+            <!-- Dynamic Reviews -->
+            <div class="review-grid">
+                {% for item in testimonials %}
+                <article class="review-card reveal">
+
+                    <div class="stars">
+                        {% for x in "12345" %}
+                        <i class="fa-solid fa-star"></i>
+                        {% endfor %}
+                    </div>
+
+                    <p>“{{ item.review }}”</p>
+
+                    <div class="review-person">
+                        <span>{{ item.customer_name|first|upper }}</span>
+                        <div>
+                            <strong>{{ item.customer_name }}</strong>
+                            <small>{{ item.location }}</small>
+                        </div>
+                    </div>
+
+                </article>
+                {% endfor %}
+            </div>
+
+            <!-- Google Review QR -->
+            <aside class="google-review-panel reveal">
+                <h3>Review us on</h3>
+                <div class="google-word">Google</div>
+                <p>Business Profile</p>
+
+                <div class="review-qr">
+                    <img src="{% static 'store/images/google-review-qr.webp' %}"
+                         alt="Scan to review Tharshika Silks">
+                </div>
+
+                <a href="#" class="review-scan-btn">
+                    <i class="fa-solid fa-qrcode"></i>
+                    Scan the QR Code
+                </a>
+
+                <p class="review-invite">
+                    Share your experience<br>
+                    & help others choose us!
+                </p>
+            </aside>
+
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="visit section-pad dark-section" id="visit">
+    <div class="container visit-grid">
+        <div class="visit-copy reveal">
+            <div class="eyebrow gold"><span></span> COME VISIT US</div>
+            <h2>Come experience<br><em>Tharshika Silks.</em></h2>
+            <p>We're in Uchipuli — close to the local community and convenient for travellers heading towards Rameswaram.</p>
+            <div class="visit-details">
+                <div><i class="fa-solid fa-location-dot"></i><span><b>Store</b>{{ store.address|default:"Uchipuli, Ramanathapuram, Tamil Nadu" }}</span></div>
+                <div><i class="fa-regular fa-clock"></i><span><b>Opening Hours</b>{{ store.opening_hours|default:"7:00 AM – 10:00 PM · Open Daily" }}</span></div>
+            </div>
+            <div class="hero-actions">
+                {% if store.maps_direction_url %}<a class="btn btn-gold" href="{{ store.maps_direction_url }}" target="_blank" rel="noopener">Get Directions <i class="fa-solid fa-arrow-right"></i></a>{% endif %}
+                {% if store.phone %}<a class="btn btn-outline-light" href="tel:{{ store.phone }}">Call Store</a>{% endif %}
+            </div>
+        </div>
+        <div class="map-wrap reveal">
+            {% if store.maps_embed_url %}
+                <iframe src="{{ store.maps_embed_url }}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Tharshika Silks location map"></iframe>
+            {% else %}
+                <div class="map-placeholder"><i class="fa-solid fa-location-dot"></i><span>Uchipuli</span><small>Add your Google Maps embed URL in Store Settings</small></div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+
+<section class="final-cta">
+    <div class="cta-pattern"></div>
+    <div class="cta-silk-glow cta-silk-left"></div>
+    <div class="cta-silk-glow cta-silk-right"></div>
+
+    <div class="container reveal">
+        <div class="cta-content">
+
+            <div class="eyebrow gold">
+                <span></span>
+                THARSHIKA SILKS
+                <span></span>
+            </div>
+
+            <h2>
+                Tradition that feels
+                <br>
+                <em>like home.</em>
+            </h2>
+
+            <div class="cta-ornament">
+                <span></span>
+                ✧ ❖ ✧
+                <span></span>
+            </div>
+
+            <p>
+                Explore our collections or speak to us
+                directly on WhatsApp.
+            </p>
+
+            <div class="hero-actions centered-actions">
+
+                <a class="btn btn-gold"
+                   href="{% url 'store:collections' %}">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Explore Collections
+                </a>
+
+                {% if store.whatsapp_number %}
+                <a class="btn btn-outline-light"
+                   href="https://wa.me/{{ store.whatsapp_number }}?text=Vanakkam%21%20I%20visited%20Tharshika%20Silks.%20I%20would%20like%20to%20know%20about%20your%20collections."
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp Us
+                </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

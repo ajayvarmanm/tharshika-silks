@@ -1,0 +1,324 @@
+
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Collections | Tharshika Silks{% endblock %}
+
+{% block content %}
+
+
+<section class="collections-hero">
+
+    <div class="collections-hero-pattern"></div>
+    <div class="collections-hero-glow"></div>
+
+    <div class="container collections-hero-grid">
+
+        <!-- Left Content -->
+        <div class="collections-hero-content">
+
+            <div class="collections-hero-label">
+                <span></span>
+                THARSHIKA SILKS · UCHIPULI
+                <span></span>
+            </div>
+
+            <p class="collections-tamil">
+                அழகிய பாரம்பரியம், அன்பான தேர்வு.
+            </p>
+
+            <h1>
+                Tradition,<br>
+                <em>curated for</em><br>
+                every occasion.
+            </h1>
+
+            <p class="collections-hero-description">
+                Discover beautiful silk sarees, traditional wear
+                and everyday essentials, thoughtfully selected
+                for every member of your family.
+            </p>
+
+            <div class="collections-hero-actions">
+
+                <a href="#catalog" class="collections-btn-gold">
+                    Explore Collections
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+
+                {% if store.whatsapp_number %}
+                <a
+                    href="https://wa.me/{{ store.whatsapp_number }}?text=Vanakkam%21%20I%20would%20like%20to%20know%20about%20your%20latest%20collections."
+                    class="collections-btn-outline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Enquire Now
+                </a>
+                {% endif %}
+
+            </div>
+
+            <div class="collections-hero-signature">
+                <span></span>
+                SILK · COTTON · TRADITION
+            </div>
+
+        </div>
+
+        <!-- Right Image -->
+        <div class="collections-hero-visual">
+
+            
+<div class="collections-image-frame">
+
+    <div class="collections-slider">
+
+        <img
+            src="{% static 'store/images/collections/collection-1.png' %}"
+            alt="Tharshika Silks textile showroom"
+            class="collections-hero-image active"
+            fetchpriority="high"
+        >
+
+        <img
+            src="{% static 'store/images/collections/collection-2.png' %}"
+            alt="Traditional silk saree collection"
+            class="collections-hero-image"
+            loading="lazy"
+        >
+
+        <img
+            src="{% static 'store/images/collections/collection-3.png' %}"
+            alt="Men's traditional wear"
+            class="collections-hero-image"
+            loading="lazy"
+        >
+
+        <img
+            src="{% static 'store/images/collections/collection-4.png' %}"
+            alt="Cotton textile collection"
+            class="collections-hero-image"
+            loading="lazy"
+        >
+
+        <img
+            src="{% static 'store/images/collections/collection-5.png' %}"
+            alt="Wedding silk collection"
+            class="collections-hero-image"
+            loading="lazy"
+        >
+
+    </div>
+
+    <div class="collections-slide-indicators" aria-hidden="true">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+
+
+            
+
+            <div class="collections-gold-seal">
+                <span>CURATED</span>
+                <strong>WITH</strong>
+                <span>CARE</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="collections-hero-bottom-line"></div>
+
+</section>
+
+
+<section class="catalog section-pad" id="catalog">
+    <div class="container">
+
+        <!-- Product Filters -->
+        <form class="filters" method="get">
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Search sarees, dhotis, cottons..."
+                >
+            </div>
+
+            <select name="category">
+                <option value="">All Categories</option>
+
+                {% for c in categories %}
+                <option
+                    value="{{ c.slug }}"
+                    {% if selected_category == c.slug %}selected{% endif %}
+                >
+                    {{ c.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="fabric">
+                <option value="">All Fabrics</option>
+
+                <option value="pure-silk"
+                    {% if selected_fabric == "pure-silk" %}selected{% endif %}>
+                    Pure Silk
+                </option>
+
+                <option value="soft-silk"
+                    {% if selected_fabric == "soft-silk" %}selected{% endif %}>
+                    Soft Silk
+                </option>
+
+                <option value="cotton"
+                    {% if selected_fabric == "cotton" %}selected{% endif %}>
+                    Cotton
+                </option>
+
+                <option value="mercerised-cotton"
+                    {% if selected_fabric == "mercerised-cotton" %}selected{% endif %}>
+                    Mercerised Cotton
+                </option>
+
+                <option value="linen"
+                    {% if selected_fabric == "linen" %}selected{% endif %}>
+                    Linen
+                </option>
+
+                <option value="blend"
+                    {% if selected_fabric == "blend" %}selected{% endif %}>
+                    Blend
+                </option>
+            </select>
+
+            <select name="sort">
+                <option value="newest"
+                    {% if selected_sort == "newest" %}selected{% endif %}>
+                    Newest
+                </option>
+
+                <option value="name"
+                    {% if selected_sort == "name" %}selected{% endif %}>
+                    Name
+                </option>
+            </select>
+
+            <button class="btn btn-maroon" type="submit">
+                Apply
+            </button>
+
+        </form>
+
+        <div class="catalog-note">
+            <i class="fa-solid fa-feather-pointed"></i>
+            Every piece is selected with comfort, quality and traditional character in mind.
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid catalog-grid">
+
+            {% for product in products %}
+
+            <article class="product-card reveal">
+
+                <a href="{{ product.get_absolute_url }}"
+                   class="product-image">
+
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="product-placeholder product-p{{ forloop.counter|add:'1' }}"></div>
+                    {% endif %}
+
+                    <span class="product-view">
+                        View Details
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+                <div class="product-info">
+
+                    <span class="product-meta">
+                        {{ product.get_fabric_type_display }}
+                    </span>
+
+                    <h3>
+                        <a href="{{ product.get_absolute_url }}">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+
+                    <!-- Hybrid Pricing -->
+                    <div class="product-price">
+                        <strong>{{ product.pricing_display }}</strong>
+                    </div>
+
+                    <!-- WhatsApp Enquiry -->
+                    {% if store.whatsapp_number %}
+                    <a
+                        class="product-enquiry-link"
+                        href="https://wa.me/{{ store.whatsapp_number }}?text=Hi%20Tharshika%20Silks,%20I%20am%20interested%20in%20{{ product.name|urlencode }}.%20Please%20share%20the%20latest%20price%20and%20availability."
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Enquire Now
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty-state">
+                <i class="fa-solid fa-layer-group"></i>
+
+                <h2>
+                    புதிய தொகுப்புகள் விரைவில்!
+                </h2>
+
+                <p>
+                    Our collections are being updated.
+                    Please contact us for current product availability and pricing.
+                </p>
+
+                {% if store.whatsapp_number %}
+                <a
+                    class="btn btn-maroon"
+                    href="https://wa.me/{{ store.whatsapp_number }}?text=Hi%20Tharshika%20Silks,%20please%20share%20your%20latest%20collections."
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Enquire on WhatsApp
+                </a>
+                {% endif %}
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
