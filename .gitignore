@@ -1,10 +1,31 @@
-venv/
-.venv/
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Django and local databases
+*.sqlite3
 db.sqlite3
+media/
+staticfiles/
+
+# Environment and secrets
 .env
 .env.*
 !.env.example
+
+# Testing, logs, and local tooling
 .pytest_cache/
-venv/
+.coverage
+htmlcov/
+*.log
+.DS_Store
+.idea/
+.vscode/
