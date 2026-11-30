@@ -1,0 +1,140 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Tharshika Silks</title>
+
+    <link rel="stylesheet" href="{% static 'dashboard/css/login.css' %}">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-background">
+        <div class="gold-orb orb-one"></div>
+        <div class="gold-orb orb-two"></div>
+        <div class="silk-wave"></div>
+    </div>
+
+    <div class="login-container">
+
+        <div class="brand-section">
+
+            <div class="logo-wrapper">
+                <img
+                    src="{% static 'dashboard/images/tharshika-logo.webp' %}"
+                    alt="Tharshika Silks Logo"
+                    class="brand-logo"
+                >
+            </div>
+
+            <h1>தர்ஷிகா சில்க்ஸ்</h1>
+
+            <p class="brand-tagline">
+                STYLE FOR EVERY GENERATION
+            </p>
+
+            <div class="brand-divider"></div>
+
+            <p class="brand-description">
+                Welcome to your store administration portal.
+                Manage your collections, offers and store operations
+                from one place.
+            </p>
+
+        </div>
+
+        <div class="login-card">
+
+            <div class="login-heading">
+                <span class="welcome-label">WELCOME BACK</span>
+                <h2>Admin Login</h2>
+                <p>Sign in to access your dashboard.</p>
+            </div>
+
+            {% if form.errors %}
+                <div class="login-error">
+                    Invalid username or password. Please try again.
+                </div>
+            {% endif %}
+
+            {% if next %}
+                {% if user.is_authenticated %}
+                    <div class="login-error">
+                        Your account does not have access to this page.
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <form method="POST" class="login-form">
+                {% csrf_token %}
+
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <div class="input-group">
+                    <label for="id_username">Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        id="id_username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                        autofocus
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="id_password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            name="password"
+                            id="id_password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            SHOW
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">
+                    <span>Sign In</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <span>SECURE ADMINISTRATION PORTAL</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="page-copyright">
+        © 2026 Tharshika Silks. All Rights Reserved.
+    </div>
+
+</div>
+
+<script src="{% static 'dashboard/js/login.js' %}"></script>
+
+</body>
+</html>

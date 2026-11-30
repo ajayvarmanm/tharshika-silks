@@ -17,17 +17,43 @@
 </head>
 <body>
     <div class="site-loader" id="siteLoader">
-        <div class="loader-mark">TS</div>
-        <div class="loader-line"><span></span></div>
+
+        {% if store.logo %}
+            <img
+                src="{{ store.logo.url }}"
+                alt="Tharshika Silks Logo"
+                class="loader-logo"
+            >
+        {% else %}
+            <img
+                src="{% static 'store/images/navlogo.png' %}"
+                alt="Tharshika Silks Logo"
+                class="loader-logo"
+            >
+        {% endif %}
+
+        <div class="loader-line">
+            <span></span>
+        </div>
+
         <p>தர்ஷிகா சில்க்ஸ்</p>
+
     </div>
 
     <header class="site-header" id="siteHeader">
         <div class="topline">
             <div class="container topline-inner">
-                <span><i class="fa-solid fa-location-dot"></i> Uchipuli · Ramanathapuram</span>
-                <span><i class="fa-regular fa-clock"></i> 7 AM – 10 PM · Open Daily</span>
-                <span class="topline-right">Family-owned textile house</span>
+                <span><i class="fa-solid fa-location-dot"></i>
+    {{ store.address|default:"Uchipuli · Ramanathapuram" }}
+</span>
+
+<span><i class="fa-regular fa-clock"></i>
+    {{ store.opening_hours|default:"7 AM – 10 PM · Open Daily" }}
+</span>
+
+<span class="topline-right">
+    {{ store.tagline|default:"Family-owned textile house" }}
+</span>
             </div>
         </div>
 
@@ -35,10 +61,15 @@
             <a class="brand" href="{% url 'store:home' %}"
    aria-label="Tharshika Silks home">
 
-    <img src="{% static 'store/images/navlogo.png' %}"
-         alt="Tharshika Silks">
+    {% if store.logo %}
+    <img src="{{ store.logo.url }}" alt="{{ store.store_name|default:'Tharshika Silks' }}">
+{% else %}
+    <img src="{% static 'store/images/navlogo.png' %}" alt="Tharshika Silks">
+{% endif %}
 
-    <span class="brand-name">தர்ஷிகா சில்க்ஸ்</span>
+<span class="brand-name">
+    {{ store.tamil_name|default:"தர்ஷிகா சில்க்ஸ்" }}
+</span>
 
 </a>
 
@@ -67,15 +98,23 @@
         <div class="footer-pattern"></div>
         <div class="container footer-grid">
             <div>
-                <div class="footer-brand">தர்ஷிகா சில்க்ஸ்</div>
-                <div class="footer-name">THARSHIKA SILKS</div>
-                <p class="footer-copy">Tradition woven beautifully — serving families in Uchipuli, Ramnad and travellers on their Rameswaram journey.</p>
+                <div class="footer-brand">
+    {{ store.tamil_name|default:"தர்ஷிகா சில்க்ஸ்" }}
+</div>
+
+<div class="footer-name">
+    {{ store.store_name|default:"THARSHIKA SILKS" }}
+</div>
+                <p class="footer-copy">
+    {{ store.description|default:"Tradition woven beautifully — serving families in Uchipuli, Ramnad and Rameswaram." }}
+</p>
             </div>
             <div>
                 <h4>Explore</h4>
                 <a href="{% url 'store:collections' %}">Collections</a>
                 <a href="{% url 'store:offers' %}">Offers</a>
                 <a href="{% url 'store:home' %}#our-story">Our Story</a>
+                <a href="{% url 'store:gallery' %}">Gallery</a>
             </div>
             <div>
                 <h4>Visit</h4>
@@ -92,12 +131,14 @@
                 <div class="social-row">
                     {% if store.instagram_url %}<a href="{{ store.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>{% endif %}
                     {% if store.facebook_url %}<a href="{{ store.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>{% endif %}
+                    {% if store.youtube_url %}<a href="{{ store.youtube_url }}" target="_blank" rel="noopener"   aria-label="YouTube">   <i class="fa-brands fa-youtube"></i></a>
+{% endif %}
                 </div>
             </div>
         </div>
         <div class="container footer-bottom">
             <span>© {% now "Y" %} Tharshika Silks. All rights reserved.</span>
-            <span>Uchipuli · Tamil Nadu</span>
+            <span>{{ store.address|default:"Uchipuli · Tamil Nadu" }}</span>
         </div>
     </footer>
 
@@ -133,7 +174,7 @@
         </div>
 
         <a class="whatsapp-chat-btn"
-           href="https://wa.me/{{ store.whatsapp_number }}?text=Vanakkam%21%20I%20visited%20Tharshika%20Silks%20website.%20I%20would%20like%20to%20know%20about%20your%20collections%2C%20latest%20prices%20and%20availability."
+           href="https://wa.me/{{ store.whatsapp_number }}?text=வணக்கம்%21%20 I%20visited%20Tharshika%20Silks%20website.%20I%20would%20like%20to%20know%20about%20your%20collections%2C%20latest%20prices%20and%20availability."
            target="_blank"
            rel="noopener noreferrer">
             Start Chat <i class="fa-solid fa-arrow-right"></i>
@@ -141,7 +182,7 @@
     </div>
 
     <a class="floating-whatsapp"
-       href="https://wa.me/{{ store.whatsapp_number }}?text=Vanakkam%21%20I%20visited%20Tharshika%20Silks%20website.%20I%20would%20like%20to%20know%20about%20your%20collections."
+       href="https://wa.me/{{ store.whatsapp_number }}?text=வணக்கம்%21%20 I%20visited%20Tharshika%20Silks%20website.%20I%20would%20like%20to%20know%20about%20your%20collections."
        target="_blank"
        rel="noopener noreferrer"
        aria-label="Chat with Tharshika Silks on WhatsApp">

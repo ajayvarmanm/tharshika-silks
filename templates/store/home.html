@@ -353,20 +353,38 @@
                 <article class="review-card reveal">
 
                     <div class="stars">
-                        {% for x in "12345" %}
-                        <i class="fa-solid fa-star"></i>
-                        {% endfor %}
-                    </div>
+    {% for x in "12345" %}
+        {% if forloop.counter <= item.rating %}
+            <i class="fa-solid fa-star"></i>
+        {% else %}
+            <i class="fa-regular fa-star"></i>
+        {% endif %}
+    {% endfor %}
+</div>
 
                     <p>“{{ item.review }}”</p>
 
-                    <div class="review-person">
-                        <span>{{ item.customer_name|first|upper }}</span>
-                        <div>
-                            <strong>{{ item.customer_name }}</strong>
-                            <small>{{ item.location }}</small>
-                        </div>
-                    </div>
+                    
+<div class="review-person">
+
+    {% if item.customer_image %}
+        <img
+            src="{{ item.customer_image.url }}"
+            alt="{{ item.customer_name }}"
+            style="width:42px;height:42px;min-width:42px;object-fit:cover;border-radius:50%;"
+            loading="lazy"
+        >
+    {% else %}
+        <span>{{ item.customer_name|first|upper }}</span>
+    {% endif %}
+
+    <div>
+        <strong>{{ item.customer_name }}</strong>
+        <small>{{ item.location }}</small>
+    </div>
+
+</div>
+
 
                 </article>
                 {% endfor %}
@@ -396,6 +414,78 @@
 
         </div>
     </div>
+</section>
+{% endif %}
+{% if gallery_preview %}
+<section class="gallery-section section-pad">
+
+    <div class="container">
+
+        <div class="section-heading split-heading reveal">
+
+            <div>
+                <div class="eyebrow">
+                    <span></span> OUR MOMENTS <span></span>
+                </div>
+
+                <h2>
+                    A glimpse of<br>
+                    <em>our traditions.</em>
+                </h2>
+
+                <p>
+                    Explore the beauty of traditional collections
+                    and special moments at Tharshika Silks.
+                </p>
+            </div>
+
+            <a href="{% url 'store:gallery' %}" class="text-link">
+                View All Gallery
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        <div class="gallery-preview-grid">
+
+
+            {% for item in gallery_preview %}
+
+            <a href="{% if item.button_url %}{{ item.button_url }}{% else %}{% url 'store:gallery' %}{% endif %}"
+            class="gallery-preview-card reveal"
+            aria-label="{{ item.button_text|default:'View Gallery' }}">
+
+                <img
+                    src="{{ item.image.url }}"
+                    alt="{{ item.alt_text|default:item.title|default:'Tharshika Silks gallery image' }}"
+                    loading="lazy"
+                >
+
+                <span class="gallery-preview-overlay">
+                    <span>
+                        {{ item.button_text|default:"View Gallery" }}
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+
+            </a>
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <div class="gallery-mobile-link">
+            <a href="{% url 'store:gallery' %}" class="btn btn-maroon">
+                Explore Full Gallery
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+
 </section>
 {% endif %}
 

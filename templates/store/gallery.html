@@ -1,0 +1,97 @@
+
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Gallery | Tharshika Silks{% endblock %}
+
+{% block content %}
+
+<section class="gallery-page-hero">
+    <div class="container reveal">
+        <div class="eyebrow gold">
+            <span></span> THARSHIKA SILKS <span></span>
+        </div>
+
+        <h1>
+            Our Gallery<br>
+            <em>Tradition in every moment.</em>
+        </h1>
+
+        <p>
+            Discover the beauty, colours and timeless traditions
+            of Tharshika Silks.
+        </p>
+    </div>
+</section>
+
+
+<section class="gallery-page-section section-pad">
+    <div class="container">
+
+        <div class="section-heading centered reveal">
+            <div class="eyebrow">
+                <span></span> OUR COLLECTION OF MOMENTS <span></span>
+            </div>
+
+            <h2>
+                Beautifully <em>remembered.</em>
+            </h2>
+
+            <p>
+                A collection of special moments and traditional beauty.
+            </p>
+        </div>
+
+
+        {% if gallery_images %}
+
+        <div class="gallery-full-grid">
+
+            {% for item in gallery_images %}
+
+            <article class="gallery-full-card reveal">
+
+                <div class="gallery-full-image">
+
+                    <img
+                        src="{{ item.image.url }}"
+                        alt="{{ item.alt_text|default:item.title|default:'Tharshika Silks gallery image' }}"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                {% if item.title or item.description %}
+                <div class="gallery-full-content">
+
+                    {% if item.title %}
+                    <h3>{{ item.title }}</h3>
+                    {% endif %}
+
+                    {% if item.description %}
+                    <p>{{ item.description }}</p>
+                    {% endif %}
+
+                </div>
+                {% endif %}
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="gallery-empty-state">
+            <i class="fa-regular fa-images"></i>
+            <h3>Our Gallery Is Growing</h3>
+            <p>Beautiful moments will be displayed here soon.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

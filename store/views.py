@@ -1,6 +1,14 @@
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
-from .models import Category, Offer, PilgrimCombo, Product, StoreSettings, Testimonial
+from .models import (
+    Category,
+    Offer,
+    PilgrimCombo,
+    Product,
+    StoreSettings,
+    Testimonial,
+    GalleryBanner,
+)
 
 
 def _settings():
@@ -11,14 +19,34 @@ def home(request):
     context = {
         "store": _settings(),
         "categories": Category.objects.filter(is_featured=True)[:4],
-        "featured_products": Product.objects.filter(is_active=True, is_featured=True)[:6],
+        "featured_products": Product.objects.filter(
+            is_active=True,
+            is_featured=True
+        )[:6],
         "offers": Offer.objects.filter(is_active=True)[:3],
         "combos": PilgrimCombo.objects.filter(is_active=True)[:3],
-        "testimonials": Testimonial.objects.filter(is_active=True)[:20],
+        "testimonials": Testimonial.objects.filter(
+            is_active=True
+        )[:20],
+
+        "gallery_preview": GalleryBanner.objects.filter(
+            content_type="gallery",
+            is_active=True
+        ).order_by("sort_order", "-created_at")[:6],
     }
+
     return render(request, "store/home.html", context)
 
+def gallery(request):
+    images = GalleryBanner.objects.filter(
+        content_type="gallery",
+        is_active=True
+    ).order_by("sort_order", "-created_at")
 
+    return render(request, "store/gallery.html", {
+        "store": _settings(),
+        "gallery_images": images,
+    })
 def collections(request):
     products = Product.objects.filter(is_active=True)
     q = request.GET.get("q", "").strip()

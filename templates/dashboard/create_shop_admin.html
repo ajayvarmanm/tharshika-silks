@@ -1,0 +1,73 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Shop Admin | Tharshika Silks</title>
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+</head>
+<body>
+
+<div class="main-content" style="margin: 0 auto; max-width: 850px; width: 100%;">
+
+    <header class="topbar">
+        <div>
+            <h3>Create Shop Admin</h3>
+            <p>Manage your store administration team</p>
+        </div>
+        <a href="{% url 'dashboard:home' %}" class="back-link">← Dashboard</a>
+    </header>
+
+    <section class="content-panel">
+        <h2>New Shop Admin Account</h2>
+        <p>Create a separate login account for your shop administrator.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" class="admin-create-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="help-text">{{ field.help_text|safe }}</small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="field-error">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="create-btn">
+                    Create Shop Admin
+                </button>
+
+                <a href="{% url 'dashboard:home' %}" class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </section>
+
+</div>
+
+</body>
+</html>

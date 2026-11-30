@@ -1,0 +1,3197 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharshika Silks | Dashboard</title>
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css"
+    >
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>THARSHIKA <span>SILKS</span></h2>
+            <small>ADMINISTRATION PANEL</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+
+            {% if request.user.is_superuser or 'dashboard' in allowed_tabs %}
+            <a href="{% url 'dashboard:home' %}?tab=dashboard"
+               class="nav-link {% if active_tab == 'dashboard' %}active{% endif %}">
+                Dashboard
+            </a>
+            {% endif %}
+
+            {% if request.user.is_superuser or 'products' in allowed_tabs %}
+            <a href="{% url 'dashboard:home' %}?tab=products"
+               class="nav-link {% if active_tab == 'products' or active_tab == 'product_create' or active_tab == 'product_edit' %}active{% endif %}">
+                Products
+            </a>
+            {% endif %}
+
+            {% if request.user.is_superuser or 'categories' in allowed_tabs %}
+            <a href="{% url 'dashboard:home' %}?tab=categories"
+               class="nav-link {% if active_tab == 'categories' or active_tab == 'category_edit' %}active{% endif %}">
+                Categories
+            </a>
+            {% endif %}
+
+            {% if request.user.is_superuser or 'offers' in allowed_tabs %}
+            <a href="{% url 'dashboard:home' %}?tab=offers"
+            class="nav-link {% if active_tab == 'offers' or active_tab == 'offer_create' or active_tab == 'offer_edit' %}active{% endif %}">
+                Offers & Promotions
+            </a>
+            {% endif %}
+
+            {% if request.user.is_superuser or 'pilgrim_combos' in allowed_tabs %}
+            <a href="{% url 'dashboard:home' %}?tab=pilgrim_combos"
+            class="nav-link {% if active_tab == 'pilgrim_combos' or active_tab == 'combo_create' or active_tab == 'combo_edit' %}active{% endif %}">
+                Yatra Combos
+            </a>
+            {% endif %}
+
+            <p class="nav-heading">STORE MANAGEMENT</p>
+
+            {% if request.user.is_superuser or 'testimonials' in allowed_tabs %}
+            <a href="{% url 'dashboard:home' %}?tab=testimonials"
+               class="nav-link {% if active_tab == 'testimonials' or active_tab == 'testimonial_create' or active_tab == 'testimonial_edit' %}active{% endif %}">
+                Testimonials
+            </a>
+            {% endif %}
+
+            {% if request.user.is_superuser or 'gallery' in allowed_tabs %}
+            <a href="{% url 'dashboard:home' %}?tab=gallery"
+               class="nav-link {% if active_tab == 'gallery' %}active{% endif %}">
+                Gallery & Banners
+            </a>
+            {% endif %}
+
+            {% if request.user.is_superuser or 'store_info' in allowed_tabs %}
+            <a href="{% url 'dashboard:home' %}?tab=store_info"
+               class="nav-link {% if active_tab == 'store_info' %}active{% endif %}">
+                Store Information
+            </a>
+            {% endif %}
+
+            {% if request.user.is_superuser or 'analytics' in allowed_tabs %}
+            <a href="{% url 'dashboard:home' %}?tab=analytics"
+               class="nav-link {% if active_tab == 'analytics' %}active{% endif %}">
+                Analytics
+            </a>
+            {% endif %}
+
+            {% if request.user.is_superuser %}
+            <p class="nav-heading">ADMINISTRATION</p>
+
+            <a href="{% url 'dashboard:home' %}?tab=users"
+               class="nav-link {% if active_tab == 'users' or active_tab == 'permissions' %}active{% endif %}">
+                User Management
+            </a>
+
+            {% if request.user.is_superuser or 'activity_logs' in allowed_tabs %}
+<a href="{% url 'dashboard:home' %}?tab=activity_logs"
+   class="nav-link {% if active_tab == 'activity_logs' %}active{% endif %}">
+    Activity Logs
+</a>
+{% endif %}
+
+{% endif %} {# Closes Administration / Superuser condition #}
+
+<p class="nav-heading">ACCOUNT</p>
+
+<a href="{% url 'dashboard:profile_security' %}"
+   class="nav-link {% if active_tab == 'profile_security' %}active{% endif %}">
+    Profile & Security
+</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Tharshika Silks</span>
+            <small>Uchipuli, Ramanathapuram</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>Dashboard</h3>
+                <p>Store management overview</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-avatar">
+                    {% if user_profile.profile_image %}
+                        <img src="{{ user_profile.profile_image.url }}"
+                            alt="{{ request.user.username }} profile picture">
+                    {% else %}
+                        {{ request.user.username|first|upper }}
+                    {% endif %}
+                </div>
+
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    {% if request.user.is_superuser %}
+                    <small>Super Admin</small>
+                    {% else %}
+                    <small>Shop Admin</small>
+                    {% endif %}
+                </div>
+
+                <form method="post" action="{% url 'dashboard:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+        </header>
+
+
+{% if active_tab == 'dashboard' %}
+
+<section class="premium-welcome">
+    <div class="premium-welcome-content">
+        <span class="premium-eyebrow">
+            THARSHIKA SILKS · STORE MANAGEMENT
+        </span>
+
+        <h1>வணக்கம், {{ request.user.username }}!</h1>
+
+        <p>
+            Welcome to your store dashboard.
+            Everything you need to manage your store is in one place.
+        </p>
+
+        <div class="welcome-date">
+            <span>✦</span> Your Store. Your Progress. Your Success.
+        </div>
+    </div>
+
+    
+<div class="premium-welcome-decoration">
+    {% if store_settings and store_settings.logo %}
+        <img
+            src="{{ store_settings.logo.url }}"
+            alt="{{ store_settings.store_name }} Logo"
+            class="dashboard-store-logo"
+        >
+    {% else %}
+        <span>TS</span>
+    {% endif %}
+</div>
+
+</section>
+
+<section class="stats-grid premium-stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span>Total Products</span>
+            <span class="stat-icon">◈</span>
+        </div>
+        <h2 class="metric-count" data-count="{{ total_products }}">{{ total_products }}</h2>
+        <small>Products in your store</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span>Categories</span>
+            <span class="stat-icon">▦</span>
+        </div>
+        <h2 class="metric-count" data-count="{{ total_categories }}">{{ total_categories }}</h2>
+        <small>Product collections</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span>Active Offers</span>
+            <span class="stat-icon">✧</span>
+        </div>
+        <h2 class="metric-count" data-count="{{ active_offers }}">{{ active_offers }}</h2>
+        <small>Current promotions</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <span>Yatra Combos</span>
+            <span class="stat-icon">◇</span>
+        </div>
+        <h2 class="metric-count" data-count="{{ active_combos }}">{{ active_combos }}</h2>
+        <small>Available combinations</small>
+    </div>
+
+</section>
+
+{% endif %}
+
+
+
+        <section class="content-panel">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="form-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            {% if active_tab == 'users' or active_tab == 'permissions' %}
+
+                {% if editing_shop_admin %}
+
+                
+<div class="user-management-header">
+    <div>
+        <h2>Edit Shop Admin</h2>
+        <p>Update personal information, profile picture and password.</p>
+    </div>
+</div>
+
+<div class="user-management-actions">
+    <h3>Shop Admin Details</h3>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="admin-create-form">
+
+        {% csrf_token %}
+
+        
+
+<div class="form-group profile-upload-group">
+    <label>Profile Picture</label>
+
+    <div class="profile-crop-upload" data-profile-crop>
+        <div class="profile-crop-current">
+            {% if editing_shop_admin.dashboard_profile.profile_image %}
+                <img
+                    src="{{ editing_shop_admin.dashboard_profile.profile_image.url }}"
+                    alt="Current Profile Picture"
+                    class="profile-crop-preview"
+                    data-crop-preview
+                >
+            {% else %}
+                <div class="profile-crop-placeholder" data-crop-placeholder>
+                    {{ editing_shop_admin.username|first|upper }}
+                </div>
+                <img class="profile-crop-preview" data-crop-preview hidden>
+            {% endif %}
+        </div>
+
+        {{ shop_admin_edit_form.profile_image }}
+
+        <p class="field-help">
+            Select a photo to crop and preview before saving.
+        </p>
+
+        <div class="profile-remove-option">
+            {{ shop_admin_edit_form.remove_profile_image }}
+            <label for="{{ shop_admin_edit_form.remove_profile_image.id_for_label }}">
+                Remove Current Profile Picture
+            </label>
+        </div>
+
+        {% for error in shop_admin_edit_form.profile_image.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+    </div>
+</div>
+
+
+{% for field in shop_admin_edit_form %}
+    {% if field.name != 'profile_image' and field.name != 'remove_profile_image' %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                <div class="field-error">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endfor %}
+
+        <button type="submit" class="create-btn">
+            Update Shop Admin
+        </button>
+
+        <a href="{% url 'dashboard:home' %}?tab=users"
+           class="action-btn toggle-btn">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+
+                {% else %}
+
+                <!-- USER MANAGEMENT -->
+
+                <div class="user-management-header">
+
+
+                    <div>
+                        <h2>User Management</h2>
+                        <p>Create and manage your shop administrator accounts.</p>
+                    </div>
+                </div>
+
+                <div class="user-management-actions">
+                    <h3>Create Shop Admin</h3>
+
+                    <form method="post" class="admin-create-form">
+                        {% csrf_token %}
+
+                        {% for field in shop_admin_form %}
+                            <div class="form-group">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <small class="help-text">{{ field.help_text|safe }}</small>
+                                {% endif %}
+
+                                {% if field.errors %}
+                                    <div class="field-error">{{ field.errors }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        <button type="submit" class="create-btn">
+                            Create Shop Admin
+                        </button>
+                    </form>
+                </div>
+
+                <hr class="section-divider">
+
+                <div class="manage-admins-section">
+                    <h3>Manage Shop Admins</h3>
+                    <p>View all registered shop administrator accounts.</p>
+
+                    {% if shop_admins %}
+                        <div class="admin-table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Account Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for admin in shop_admins %}
+                                    <tr>
+                                        <td>{{ admin.username }}</td>
+                                        <td>{{ admin.get_full_name|default:"—" }}</td>
+                                        <td>{{ admin.email }}</td>
+                                        <td>
+                                            {% if admin.is_active %}
+                                                <span class="status-active">Active</span>
+                                            {% else %}
+                                                <span class="status-inactive">Inactive</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+<div class="admin-actions">
+
+    <a href="{% url 'dashboard:edit_shop_admin' admin.id %}"
+       class="action-btn toggle-btn">
+        Edit
+    </a>
+
+    <form method="POST"
+          action="{% url 'dashboard:toggle_shop_admin' admin.id %}">
+        {% csrf_token %}
+        <button type="submit" class="action-btn toggle-btn">
+            {% if admin.is_active %}Deactivate{% else %}Activate{% endif %}
+        </button>
+    </form>
+
+    <form method="POST"
+          action="{% url 'dashboard:delete_shop_admin' admin.id %}"
+          onsubmit="return confirm('Are you sure you want to delete this Shop Admin?');">
+        {% csrf_token %}
+        <button type="submit" class="action-btn delete-btn">
+            Delete
+        </button>
+    </form>
+
+</div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <hr class="section-divider">
+
+                        <div class="tab-permissions-section">
+                            <h3>Tab Permissions</h3>
+                            <p>Select a Shop Admin and manage their dashboard access.</p>
+
+                            <form method="GET"
+                                  action="{% url 'dashboard:home' %}"
+                                  class="permission-select-form">
+                                <input type="hidden" name="tab" value="permissions">
+
+                                <div class="form-group">
+                                    <label for="admin_id">Select Shop Admin</label>
+                                    <select name="admin_id" id="admin_id" required>
+                                        <option value="">Choose Shop Admin</option>
+                                        {% for admin in shop_admins %}
+                                            <option value="{{ admin.id }}"
+                                                {% if selected_admin and selected_admin.id == admin.id %}selected{% endif %}>
+                                                {{ admin.username }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="create-btn">Load Permissions</button>
+                            </form>
+
+                            {% if selected_admin %}
+                                <form method="POST"
+                                      action="{% url 'dashboard:save_tab_permissions' selected_admin.id %}"
+                                      class="tab-permissions-form">
+                                    {% csrf_token %}
+
+                                    <h4>Choose Dashboard Tabs</h4>
+
+                                    {% for value, label in tab_choices %}
+                                        <div class="permission-option">
+                                            <label>
+                                                <input type="checkbox"
+                                                       name="tabs"
+                                                       value="{{ value }}"
+                                                       {% if value in enabled_tabs %}checked{% endif %}>
+                                                {{ label }}
+                                            </label>
+                                        </div>
+                                    {% endfor %}
+
+                                    <button type="submit" class="create-btn">
+                                        Save Permissions
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+
+                    {% else %}
+                        <div class="empty-admin-state">
+                            <h4>No Shop Admins Yet</h4>
+                            <p>Create your first Shop Admin account using the form above.</p>
+                        </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            {% elif active_tab == 'offer_create' or active_tab == 'offer_edit' %}
+                
+
+<div class="user-management-header">
+    <div>
+        <h2>{% if offer %}Edit Offer{% else %}Create New Offer{% endif %}</h2>
+        <p>Manage promotional banners, discounts and applicable products.</p>
+    </div>
+</div>
+
+<div class="user-management-actions">
+    <form method="POST"
+          action="{% if offer %}{% url 'dashboard:edit_offer' offer.id %}{% else %}{% url 'dashboard:create_offer' %}{% endif %}"
+          enctype="multipart/form-data"
+          class="admin-create-form">
+
+        {% csrf_token %}
+
+        {% for field in offer_form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="help-text">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="field-error">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if offer and offer.image %}
+            <div class="category-image-preview">
+                <p>Current Offer Image</p>
+                <img src="{{ offer.image.url }}" alt="{{ offer.title }}">
+            </div>
+        {% endif %}
+
+        <div class="category-image-preview" id="offerImagePreview" hidden>
+            <p>Selected Image Preview</p>
+            <img id="offerPreviewImage" src="" alt="Offer preview">
+        </div>
+
+        <div class="admin-actions">
+            <button type="submit" class="create-btn">
+                {% if offer %}Update Offer{% else %}Save Offer{% endif %}
+            </button>
+
+            <a href="{% url 'dashboard:home' %}?tab=offers"
+               class="action-btn">Cancel</a>
+        </div>
+    </form>
+</div>
+            {% elif active_tab == 'offers' %}
+
+<div class="user-management-header">
+    <div>
+        <h2>Offers & Promotions</h2>
+        <p>Manage promotional banners, discounts and campaigns.</p>
+    </div>
+
+    <a href="{% url 'dashboard:create_offer' %}" class="create-btn">
+        + Create New Offer
+    </a>
+</div>
+
+<div class="user-management-actions">
+    <form method="GET"
+          action="{% url 'dashboard:home' %}"
+          class="admin-create-form product-filter-form">
+
+        <input type="hidden" name="tab" value="offers">
+
+        <div class="form-group">
+            <label>Search Offers</label>
+            <input type="text" name="q"
+                   value="{{ search_query }}"
+                   placeholder="Search offer title or description">
+        </div>
+
+        <div class="form-group">
+            <label>Offer Status</label>
+            <select name="status">
+                <option value="">All Offers</option>
+                <option value="active" {% if selected_status == 'active' %}selected{% endif %}>Active</option>
+                <option value="inactive" {% if selected_status == 'inactive' %}selected{% endif %}>Inactive</option>
+                <option value="current" {% if selected_status == 'current' %}selected{% endif %}>Currently Valid</option>
+                <option value="expired" {% if selected_status == 'expired' %}selected{% endif %}>Expired</option>
+            </select>
+        </div>
+
+        <div class="admin-actions">
+            <button type="submit" class="create-btn">Apply Filters</button>
+            <a href="{% url 'dashboard:home' %}?tab=offers"
+               class="action-btn">Clear</a>
+        </div>
+    </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="manage-admins-section">
+    <h3>Offer List</h3>
+
+    {% if offers %}
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Offer</th>
+                    <th>Discount</th>
+                    <th>Validity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in offers %}
+                <tr>
+                    <td>
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}"
+                                 alt="{{ item.title }}"
+                                 loading="lazy"
+                                 style="width:65px;height:65px;object-fit:cover;border-radius:8px;">
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <strong>{{ item.title }}</strong><br>
+                        <small>{{ item.subtitle }}</small>
+                    </td>
+
+                    <td>
+                        {% if item.discount_type == 'percentage' %}
+                            {{ item.discount_value }}%
+                        {% elif item.discount_type == 'fixed' %}
+                            ₹{{ item.discount_value }}
+                        {% else %}
+                            Banner Only
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ item.start_date|default:"—" }} –
+                        {{ item.valid_until|default:"No End Date" }}
+                    </td>
+
+                    <td>
+                        {% if item.is_current %}
+                            <span class="status-active">Current</span>
+                        {% elif item.is_expired %}
+                            <span class="status-inactive">Expired</span>
+                        {% elif item.is_active %}
+                            <span class="status-active">Active</span>
+                        {% else %}
+                            <span class="status-inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="admin-actions">
+                            <a href="{% url 'dashboard:edit_offer' item.id %}"
+                               class="action-btn toggle-btn">Edit</a>
+
+                            <form method="POST"
+                                  action="{% url 'dashboard:delete_offer' item.id %}"
+                                  onsubmit="return confirm('Delete this offer?');">
+                                {% csrf_token %}
+                                <button type="submit" class="action-btn delete-btn">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty-admin-state">
+            <h4>No Offers Found</h4>
+            <p>Create an offer or change your filters.</p>
+        </div>
+    {% endif %}
+</div>
+
+{% elif active_tab == 'combo_create' or active_tab == 'combo_edit' %}
+
+<div class="user-management-header">
+    <div>
+        <h2>{% if combo %}Edit Pilgrim Combo{% else %}Create Pilgrim Combo{% endif %}</h2>
+        <p>Manage pilgrimage packages, included items and pricing.</p>
+    </div>
+</div>
+
+<div class="user-management-actions">
+    <form method="POST"
+          action="{% if combo %}{% url 'dashboard:edit_combo' combo.id %}{% else %}{% url 'dashboard:create_combo' %}{% endif %}"
+          enctype="multipart/form-data"
+          class="admin-create-form">
+
+        {% csrf_token %}
+
+        {% for field in combo_form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="help-text">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="field-error">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if combo and combo.image %}
+            <div class="category-image-preview">
+                <p>Current Combo Image</p>
+                <img src="{{ combo.image.url }}" alt="{{ combo.name }}">
+            </div>
+        {% endif %}
+
+        <div class="category-image-preview" id="comboImagePreview" hidden>
+            <p>Selected Image Preview</p>
+            <img id="comboPreviewImage" src="" alt="Combo preview">
+        </div>
+
+        <div class="admin-actions">
+            <button type="submit" class="create-btn">
+                {% if combo %}Update Combo{% else %}Save Combo{% endif %}
+            </button>
+
+            <a href="{% url 'dashboard:home' %}?tab=pilgrim_combos"
+               class="action-btn">Cancel</a>
+        </div>
+    </form>
+</div>
+{% elif active_tab == 'pilgrim_combos' %}
+
+<div class="user-management-header">
+    <div>
+        <h2>Yatra / Pilgrim Combos</h2>
+        <p>Manage pilgrimage packages, combo items and pricing.</p>
+    </div>
+
+    <a href="{% url 'dashboard:create_combo' %}" class="create-btn">
+        + Add New Combo
+    </a>
+</div>
+
+<div class="user-management-actions">
+    <form method="GET"
+          action="{% url 'dashboard:home' %}"
+          class="admin-create-form product-filter-form">
+
+        <input type="hidden" name="tab" value="pilgrim_combos">
+
+        <div class="form-group">
+            <label>Search Combos</label>
+            <input type="text" name="q"
+                   value="{{ search_query }}"
+                   placeholder="Search name, items or combo type">
+        </div>
+
+        <div class="form-group">
+            <label>Combo Status</label>
+            <select name="status">
+                <option value="">All Statuses</option>
+                <option value="active" {% if selected_status == 'active' %}selected{% endif %}>Active</option>
+                <option value="inactive" {% if selected_status == 'inactive' %}selected{% endif %}>Inactive</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Featured</label>
+            <select name="featured">
+                <option value="">All Combos</option>
+                <option value="yes" {% if selected_featured == 'yes' %}selected{% endif %}>Featured</option>
+                <option value="no" {% if selected_featured == 'no' %}selected{% endif %}>Not Featured</option>
+            </select>
+        </div>
+
+        <div class="admin-actions">
+            <button type="submit" class="create-btn">Apply Filters</button>
+            <a href="{% url 'dashboard:home' %}?tab=pilgrim_combos"
+               class="action-btn">Clear</a>
+        </div>
+    </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="manage-admins-section">
+    <h3>Combo List</h3>
+
+    {% if pilgrim_combos %}
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Combo Details</th>
+                    <th>Items</th>
+                    <th>Pricing</th>
+                    <th>Featured</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in pilgrim_combos %}
+                <tr>
+                    <td>
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}"
+                                 alt="{{ item.name }}"
+                                 loading="lazy"
+                                 style="width:65px;height:65px;object-fit:cover;border-radius:8px;">
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <strong>{{ item.name }}</strong><br>
+                        <small>{{ item.combo_type|default:"General Combo" }}</small><br>
+                        <small>{{ item.description }}</small>
+                    </td>
+
+                    <td>
+                        {{ item.items|linebreaksbr }}
+                    </td>
+
+                    <td>{{ item.pricing_display }}</td>
+
+                    <td>
+                        {% if item.is_featured %}
+                            <span class="status-active">Featured</span>
+                        {% else %}
+                            <span class="status-inactive">No</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.is_active %}
+                            <span class="status-active">Active</span>
+                        {% else %}
+                            <span class="status-inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="admin-actions">
+                            <a href="{% url 'dashboard:edit_combo' item.id %}"
+                               class="action-btn toggle-btn">Edit</a>
+
+                            <form method="POST"
+                                  action="{% url 'dashboard:delete_combo' item.id %}"
+                                  onsubmit="return confirm('Delete this combo?');">
+                                {% csrf_token %}
+                                <button type="submit" class="action-btn delete-btn">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty-admin-state">
+            <h4>No Pilgrim Combos Found</h4>
+            <p>Create your first combo or change your filters.</p>
+        </div>
+    {% endif %}
+</div>
+
+
+{% elif active_tab == 'testimonial_create' or active_tab == 'testimonial_edit' %}
+
+<!-- ADD / EDIT TESTIMONIAL -->
+
+<div class="user-management-header">
+    <div>
+        <h2>
+            {% if testimonial %}Edit Testimonial{% else %}Add New Testimonial{% endif %}
+        </h2>
+        <p>Manage customer reviews, photos and ratings.</p>
+    </div>
+</div>
+
+<div class="user-management-actions">
+    <form method="POST"
+          action="{% if testimonial %}{% url 'dashboard:edit_testimonial' testimonial.id %}{% else %}{% url 'dashboard:create_testimonial' %}{% endif %}"
+          enctype="multipart/form-data"
+          class="admin-create-form testimonial-create-form">
+
+        {% csrf_token %}
+
+        {% for field in testimonial_form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="help-text">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="field-error">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if testimonial and testimonial.customer_image %}
+            <div class="category-image-preview">
+                <p>Current Customer Photo</p>
+                <img src="{{ testimonial.customer_image.url }}"
+                     alt="{{ testimonial.customer_name }}">
+            </div>
+        {% endif %}
+
+        <div class="category-image-preview"
+             id="testimonialImagePreview"
+             hidden>
+            <p>Selected Customer Photo Preview</p>
+            <img id="testimonialPreviewImage"
+                 src=""
+                 alt="Customer photo preview">
+        </div>
+
+        <div class="admin-actions">
+            <button type="submit" class="create-btn">
+                {% if testimonial %}Update Testimonial{% else %}Save Testimonial{% endif %}
+            </button>
+
+            <a href="{% url 'dashboard:home' %}?tab=testimonials"
+               class="action-btn">Cancel</a>
+        </div>
+    </form>
+</div>
+
+
+{% elif active_tab == 'testimonials' %}
+
+<!-- TESTIMONIAL MANAGEMENT -->
+
+<div class="user-management-header">
+    <div>
+        <h2>Testimonials</h2>
+        <p>Manage customer feedback, ratings and featured reviews.</p>
+    </div>
+
+    <a href="{% url 'dashboard:create_testimonial' %}"
+       class="create-btn">
+        + Add Testimonial
+    </a>
+</div>
+
+<div class="user-management-actions">
+    <form method="GET"
+          action="{% url 'dashboard:home' %}"
+          class="admin-create-form product-filter-form">
+
+        <input type="hidden" name="tab" value="testimonials">
+
+        <div class="form-group">
+            <label>Search Testimonials</label>
+            <input type="text"
+                   name="q"
+                   value="{{ search_query }}"
+                   placeholder="Search customer, location or review">
+        </div>
+
+        <div class="form-group">
+            <label>Testimonial Status</label>
+            <select name="status">
+                <option value="">All Statuses</option>
+                <option value="active" {% if selected_status == 'active' %}selected{% endif %}>Active</option>
+                <option value="inactive" {% if selected_status == 'inactive' %}selected{% endif %}>Inactive</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Featured</label>
+            <select name="featured">
+                <option value="">All Testimonials</option>
+                <option value="yes" {% if selected_featured == 'yes' %}selected{% endif %}>Featured</option>
+                <option value="no" {% if selected_featured == 'no' %}selected{% endif %}>Not Featured</option>
+            </select>
+        </div>
+
+        <div class="admin-actions">
+            <button type="submit" class="create-btn">Apply Filters</button>
+            <a href="{% url 'dashboard:home' %}?tab=testimonials"
+               class="action-btn">Clear</a>
+        </div>
+    </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="manage-admins-section">
+    <h3>Customer Testimonials</h3>
+
+    {% if testimonials %}
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Customer</th>
+                        <th>Review</th>
+                        <th>Rating</th>
+                        <th>Featured</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in testimonials %}
+                        <tr>
+                            <td>
+                                {% if item.customer_image %}
+                                    <img src="{{ item.customer_image.url }}"
+                                         alt="{{ item.customer_name }}"
+                                         loading="lazy"
+                                         style="width:60px;height:60px;object-fit:cover;border-radius:50%;">
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <strong>{{ item.customer_name }}</strong><br>
+                                <small>{{ item.location|default:"—" }}</small>
+                            </td>
+
+                            <td>{{ item.review|truncatechars:100 }}</td>
+
+                            <td>
+                                <span style="color:#c9a24a;">
+                                    {% for star in "12345" %}
+                                        {% if forloop.counter <= item.rating %}★{% else %}☆{% endif %}
+                                    {% endfor %}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% if item.is_featured %}
+                                    <span class="status-active">Featured</span>
+                                {% else %}
+                                    <span class="status-inactive">No</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if item.is_active %}
+                                    <span class="status-active">Active</span>
+                                {% else %}
+                                    <span class="status-inactive">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="admin-actions">
+                                    <a href="{% url 'dashboard:edit_testimonial' item.id %}"
+                                       class="action-btn toggle-btn">Edit</a>
+
+                                    <form method="POST"
+                                          action="{% url 'dashboard:delete_testimonial' item.id %}"
+                                          onsubmit="return confirm('Are you sure you want to delete this testimonial?');">
+                                        {% csrf_token %}
+                                        <button type="submit"
+                                                class="action-btn delete-btn">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-admin-state">
+            <h4>No Testimonials Found</h4>
+            <p>Add a customer testimonial or change your filters.</p>
+        </div>
+    {% endif %}
+</div>
+
+            {% elif active_tab == 'product_create' or active_tab == 'product_edit' %}
+
+                <!-- ADD / EDIT PRODUCT -->
+
+                <div class="user-management-header">
+                    <div>
+                        <h2>{% if product %}Edit Product{% else %}Add New Product{% endif %}</h2>
+                        <p>
+                            {% if product %}
+                                Update {{ product.name }} product information.
+                            {% else %}
+                                Add a new product to your Tharshika Silks collection.
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="user-management-actions">
+
+                    <form method="POST"
+                          action="{% if product %}{% url 'dashboard:edit_product' product.id %}{% else %}{% url 'dashboard:create_product' %}{% endif %}"
+                          enctype="multipart/form-data"
+                          class="admin-create-form product-create-form">
+
+                        {% csrf_token %}
+
+                        {% for field in product_form %}
+                            <div class="form-group">
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <small class="help-text">{{ field.help_text }}</small>
+                                {% endif %}
+
+                                {% if field.errors %}
+                                    <div class="field-error">{{ field.errors }}</div>
+                                {% endif %}
+
+                            </div>
+                        {% endfor %}
+
+                        {% if product and product.image %}
+                            <div class="category-image-preview">
+                                <p>Current Product Image</p>
+                                <img src="{{ product.image.url }}"
+                                     alt="{{ product.name }}">
+                            </div>
+                        {% endif %}
+
+                        <div class="category-image-preview"
+                             id="productImagePreview"
+                             hidden>
+                            <p>Selected Product Image Preview</p>
+                            <img id="productPreviewImage"
+                                 src=""
+                                 alt="Selected product preview">
+                        </div>
+
+                        <div class="admin-actions">
+                            <button type="submit" class="create-btn">
+                                {% if product %}Update Product{% else %}Save Product{% endif %}
+                            </button>
+
+                            <a href="{% url 'dashboard:home' %}?tab=products"
+                               class="action-btn">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+
+
+            {% elif active_tab == 'products' %}
+
+                <!-- PRODUCT MANAGEMENT -->
+
+                <div class="user-management-header">
+                    <div>
+                        <h2>Products</h2>
+                        <p>Manage product details, pricing, images and stock.</p>
+                    </div>
+
+                    <a href="{% url 'dashboard:create_product' %}"
+                       class="create-btn">
+                        + Add New Product
+                    </a>
+                </div>
+
+                <!-- PRODUCT SEARCH AND FILTERS -->
+
+                <div class="user-management-actions">
+                    <form method="GET"
+                          action="{% url 'dashboard:home' %}"
+                          class="admin-create-form product-filter-form">
+
+                        <input type="hidden" name="tab" value="products">
+
+                        <div class="form-group">
+                            <label for="productSearch">Search Products</label>
+                            <input type="text"
+                                   id="productSearch"
+                                   name="q"
+                                   value="{{ search_query }}"
+                                   placeholder="Search product, description or category">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productCategory">Category</label>
+                            <select name="category" id="productCategory">
+                                <option value="">All Categories</option>
+                                {% for category in product_categories %}
+                                    <option value="{{ category.id }}"
+                                        {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                                        {{ category.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productStatus">Product Status</label>
+                            <select name="status" id="productStatus">
+                                <option value="">All Statuses</option>
+                                <option value="active" {% if selected_status == 'active' %}selected{% endif %}>Active</option>
+                                <option value="inactive" {% if selected_status == 'inactive' %}selected{% endif %}>Inactive</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productStock">Stock Status</label>
+                            <select name="stock" id="productStock">
+                                <option value="">All Stock</option>
+                                <option value="in_stock" {% if selected_stock == 'in_stock' %}selected{% endif %}>In Stock</option>
+                                <option value="out_of_stock" {% if selected_stock == 'out_of_stock' %}selected{% endif %}>Out of Stock</option>
+                            </select>
+                        </div>
+
+                        <div class="admin-actions">
+                            <button type="submit" class="create-btn">Apply Filters</button>
+                            <a href="{% url 'dashboard:home' %}?tab=products"
+                               class="action-btn">
+                                Clear Filters
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- PRODUCT TABLE -->
+
+                <div class="manage-admins-section">
+                    <h3>Product List</h3>
+                    <p>Products matching your selected filters.</p>
+
+                    {% if products %}
+                        <div class="admin-table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for item in products %}
+                                    <tr>
+                                        <td>
+                                            {% if item.image %}
+                                                <img src="{{ item.image.url }}"
+                                                     alt="{{ item.name }}"
+                                                     loading="lazy"
+                                                     style="width:65px;height:65px;object-fit:cover;border-radius:8px;">
+                                            {% else %}
+                                                —
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <strong>{{ item.name }}</strong>
+                                            <br>
+                                            <small>{{ item.get_fabric_type_display|default:"" }}</small>
+                                        </td>
+
+                                        <td>{{ item.category.name }}</td>
+
+                                        <td>
+                                            {{ item.pricing_display }}
+                                            {% if item.original_price and item.price and item.original_price > item.price %}
+                                                <br>
+                                                <small><del>₹{{ item.original_price }}</del></small>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            {% if item.stock_quantity > 0 %}
+                                                <span class="status-active">{{ item.stock_quantity }}</span>
+                                            {% else %}
+                                                <span class="status-inactive">Out of stock</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            {% if item.is_active %}
+                                                <span class="status-active">Active</span>
+                                            {% else %}
+                                                <span class="status-inactive">Inactive</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <div class="admin-actions">
+                                                <a href="{% url 'dashboard:edit_product' item.id %}"
+                                                   class="action-btn toggle-btn">
+                                                    Edit
+                                                </a>
+
+                                                <form method="POST"
+                                                      action="{% url 'dashboard:delete_product' item.id %}"
+                                                      onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="action-btn delete-btn">
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                    {% else %}
+                        <div class="empty-admin-state">
+                            <h4>No Products Found</h4>
+                            <p>Add a product or change your search and filter options.</p>
+                            <a href="{% url 'dashboard:create_product' %}"
+                               class="create-btn">
+                                Add Your First Product
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+
+
+            {% elif active_tab == 'category_edit' %}
+
+                <!-- EDIT CATEGORY -->
+
+                <div class="user-management-header">
+                    <div>
+                        <h2>Edit Category</h2>
+                        <p>Update {{ category.name }} category details.</p>
+                    </div>
+                </div>
+
+                <div class="user-management-actions">
+                    <form method="POST"
+                          action="{% url 'dashboard:edit_category' category.id %}"
+                          enctype="multipart/form-data"
+                          class="admin-create-form category-create-form">
+
+                        {% csrf_token %}
+
+                        {% for field in category_form %}
+                            <div class="form-group">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <small class="help-text">{{ field.help_text }}</small>
+                                {% endif %}
+
+                                {% if field.errors %}
+                                    <div class="field-error">{{ field.errors }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        {% if category.image %}
+                            <div class="category-image-preview">
+                                <p>Current Category Image</p>
+                                <img src="{{ category.image.url }}"
+                                     alt="{{ category.image_alt_text|default:category.name }}">
+                            </div>
+                        {% endif %}
+
+                        <div class="category-image-preview"
+                             id="categoryImagePreview"
+                             hidden>
+                            <p>New Image Preview</p>
+                            <img id="categoryPreviewImage"
+                                 src=""
+                                 alt="New category image preview">
+                        </div>
+
+                        <button type="submit" class="create-btn">Update Category</button>
+
+                        <a href="{% url 'dashboard:home' %}?tab=categories"
+                           class="action-btn">
+                            Cancel
+                        </a>
+                    </form>
+                </div>
+
+
+            {% elif active_tab == 'categories' %}
+
+                <!-- CATEGORY MANAGEMENT -->
+
+                <div class="user-management-header">
+                    <div>
+                        <h2>Categories</h2>
+                        <p>Manage your store product collections.</p>
+                    </div>
+                </div>
+
+                <div class="user-management-actions">
+                    <h3>Add New Category</h3>
+
+                    <form method="POST"
+                          action="{% url 'dashboard:create_category' %}"
+                          enctype="multipart/form-data"
+                          class="admin-create-form category-create-form">
+
+                        {% csrf_token %}
+
+                        {% for field in category_form %}
+                            <div class="form-group">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <small class="help-text">{{ field.help_text }}</small>
+                                {% endif %}
+
+                                {% if field.errors %}
+                                    <div class="field-error">{{ field.errors }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="category-image-preview"
+                             id="categoryImagePreview"
+                             hidden>
+                            <p>Selected Image Preview</p>
+                            <img id="categoryPreviewImage"
+                                 src=""
+                                 alt="Selected category preview">
+                        </div>
+
+                        <button type="submit" class="create-btn">Add Category</button>
+                    </form>
+                </div>
+
+                <hr class="section-divider">
+
+                <div class="manage-admins-section">
+                    <h3>Existing Categories</h3>
+                    <p>View and manage all product categories in your store.</p>
+
+                    {% if categories %}
+                        <div class="admin-table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Description</th>
+                                        <th>Image Alt Text</th>
+                                        <th>Products</th>
+                                        <th>Featured</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for category in categories %}
+                                    <tr>
+                                        <td>{{ category.name }}</td>
+                                        <td>{{ category.short_description|default:"—" }}</td>
+                                        <td>{{ category.image_alt_text|default:"—" }}</td>
+                                        <td>{{ category.products.count }}</td>
+
+                                        <td>
+                                            {% if category.is_featured %}
+                                                <span class="status-active">Yes</span>
+                                            {% else %}
+                                                <span class="status-inactive">No</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <div class="admin-actions">
+                                                <a href="{% url 'dashboard:edit_category' category.id %}"
+                                                   class="action-btn toggle-btn">
+                                                    Edit
+                                                </a>
+
+                                                <form method="POST"
+                                                      action="{% url 'dashboard:delete_category' category.id %}"
+                                                      onsubmit="return confirm('Are you sure you want to delete this category?');">
+                                                    {% csrf_token %}
+
+                                                    {% if category.products.exists %}
+                                                        <select name="replacement_category" required>
+                                                            <option value="">Move products to...</option>
+                                                            {% for replacement in categories %}
+                                                                {% if replacement.id != category.id %}
+                                                                    <option value="{{ replacement.id }}">
+                                                                        {{ replacement.name }}
+                                                                    </option>
+                                                                {% endif %}
+                                                            {% endfor %}
+                                                        </select>
+                                                    {% endif %}
+
+                                                    <button type="submit" class="action-btn delete-btn">
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                    {% else %}
+                        <div class="empty-admin-state">
+                            <h4>No Categories Yet</h4>
+                            <p>Add your first product category using the form above.</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+
+{% elif active_tab == 'gallery' %}
+
+<!-- =====================================================
+     GALLERY & BANNER MANAGEMENT
+===================================================== -->
+
+<div class="user-management-header">
+    <div>
+        <h2>Gallery & Banners</h2>
+        <p>Manage homepage banners and store gallery images.</p>
+    </div>
+
+    {% if not gallery_create_mode and not editing_gallery_banner %}
+    <a href="{% url 'dashboard:create_gallery_banner' %}"
+       class="create-btn">
+        + Add New Image
+    </a>
+    {% endif %}
+</div>
+
+
+<!-- =====================================================
+     SUMMARY CARDS
+===================================================== -->
+
+<div class="analytics-grid">
+
+    <div class="analytics-card">
+        <span>Homepage Banners</span>
+        <h2>{{ total_homepage_banners|default:0 }}</h2>
+        <small>Total homepage banners</small>
+    </div>
+
+    <div class="analytics-card">
+        <span>Gallery Images</span>
+        <h2>{{ total_gallery_images|default:0 }}</h2>
+        <small>Total gallery images</small>
+    </div>
+
+    <div class="analytics-card">
+        <span>Active Images</span>
+        <h2>{{ active_gallery_items|default:0 }}</h2>
+        <small>Currently active items</small>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ADD / EDIT IMAGE FORM
+===================================================== -->
+
+{% if gallery_create_mode or editing_gallery_banner %}
+
+<div class="user-management-actions">
+
+    <h3>
+        {% if editing_gallery_banner %}
+            Edit Gallery / Banner
+        {% else %}
+            Add New Gallery / Banner
+        {% endif %}
+    </h3>
+
+    <p>
+        Select whether the uploaded image is a homepage banner
+        or a gallery image.
+    </p>
+
+    <form method="POST"
+          action="{% if editing_gallery_banner %}{% url 'dashboard:edit_gallery_banner' editing_gallery_banner.id %}{% else %}{% url 'dashboard:create_gallery_banner' %}{% endif %}"
+          enctype="multipart/form-data"
+          class="admin-create-form gallery-create-form">
+
+        {% csrf_token %}
+
+        {% for field in gallery_form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="help-text">
+                        {{ field.help_text }}
+                    </small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <small class="field-error">
+                        {{ error }}
+                    </small>
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+
+        <!-- CURRENT MAIN IMAGE -->
+
+        {% if editing_gallery_banner and editing_gallery_banner.image %}
+
+        <div class="category-image-preview">
+
+            <p>Current Main Image</p>
+
+            <img src="{{ editing_gallery_banner.image.url }}"
+                 alt="{{ editing_gallery_banner.alt_text|default:editing_gallery_banner.title }}"
+                 loading="lazy">
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- CURRENT MOBILE IMAGE -->
+
+        {% if editing_gallery_banner and editing_gallery_banner.mobile_image %}
+
+        <div class="category-image-preview">
+
+            <p>Current Mobile Image</p>
+
+            <img src="{{ editing_gallery_banner.mobile_image.url }}"
+                 alt="Current mobile image"
+                 loading="lazy">
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- SELECTED MAIN IMAGE PREVIEW -->
+
+        <div class="category-image-preview"
+             id="galleryMainPreview"
+             hidden>
+
+            <p>Selected Main Image Preview</p>
+
+            <img id="galleryMainPreviewImage"
+                 src=""
+                 alt="Selected main image preview">
+
+        </div>
+
+
+        <!-- SELECTED MOBILE IMAGE PREVIEW -->
+
+        <div class="category-image-preview"
+             id="galleryMobilePreview"
+             hidden>
+
+            <p>Selected Mobile Image Preview</p>
+
+            <img id="galleryMobilePreviewImage"
+                 src=""
+                 alt="Selected mobile image preview">
+
+        </div>
+
+
+        <!-- FORM ACTIONS -->
+
+        <div class="admin-actions">
+
+            <button type="submit" class="create-btn">
+
+                {% if editing_gallery_banner %}
+                    Update Image
+                {% else %}
+                    Save Image
+                {% endif %}
+
+            </button>
+
+            <a href="{% url 'dashboard:home' %}?tab=gallery"
+               class="action-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<hr class="section-divider">
+
+{% endif %}
+
+
+<!-- =====================================================
+     SEARCH & FILTERS
+===================================================== -->
+
+<div class="user-management-actions">
+
+    <h3>Search & Filter Images</h3>
+
+    <form method="GET"
+          action="{% url 'dashboard:home' %}"
+          class="admin-create-form product-filter-form">
+
+        <input type="hidden" name="tab" value="gallery">
+
+
+        <!-- SEARCH -->
+
+        <div class="form-group">
+
+            <label for="gallerySearch">
+                Search Images
+            </label>
+
+            <input type="text"
+                   id="gallerySearch"
+                   name="q"
+                   value="{{ search_query|default:'' }}"
+                   placeholder="Search title or description">
+
+        </div>
+
+
+        <!-- CONTENT TYPE -->
+
+        <div class="form-group">
+
+            <label for="galleryContentType">
+                Content Type
+            </label>
+
+            <select name="content_type"
+                    id="galleryContentType">
+
+                <option value="">
+                    All Images
+                </option>
+
+                <option value="banner"
+                    {% if selected_content_type == 'banner' %}selected{% endif %}>
+                    Homepage Banners
+                </option>
+
+                <option value="gallery"
+                    {% if selected_content_type == 'gallery' %}selected{% endif %}>
+                    Gallery Images
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="form-group">
+
+            <label for="galleryStatus">
+                Status
+            </label>
+
+            <select name="status"
+                    id="galleryStatus">
+
+                <option value="">
+                    All Statuses
+                </option>
+
+                <option value="active"
+                    {% if selected_status == 'active' %}selected{% endif %}>
+                    Active
+                </option>
+
+                <option value="inactive"
+                    {% if selected_status == 'inactive' %}selected{% endif %}>
+                    Inactive
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- FILTER ACTIONS -->
+
+        <div class="admin-actions">
+
+            <button type="submit" class="create-btn">
+                Apply Filters
+            </button>
+
+            <a href="{% url 'dashboard:home' %}?tab=gallery"
+               class="action-btn">
+                Clear Filters
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<hr class="section-divider">
+
+
+<!-- =====================================================
+     MANAGED IMAGES TABLE
+===================================================== -->
+
+<div class="manage-admins-section">
+
+    <h3>Managed Images</h3>
+
+    <p>
+        View, edit, activate, deactivate and delete your
+        homepage banners and gallery images.
+    </p>
+
+
+    {% if gallery_banners %}
+
+    <div class="admin-table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Image</th>
+                    <th>Title & Description</th>
+                    <th>Type</th>
+                    <th>Display Order</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in gallery_banners %}
+
+                <tr>
+
+                    <!-- IMAGE -->
+
+                    <td>
+
+                        {% if item.image %}
+
+                        <img src="{{ item.image.url }}"
+                             alt="{{ item.alt_text|default:item.title }}"
+                             loading="lazy"
+                             style="width:90px;height:65px;object-fit:cover;border-radius:8px;">
+
+                        {% else %}
+
+                        —
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- TITLE & DESCRIPTION -->
+
+                    <td>
+
+                        <strong>
+                            {{ item.title|default:"Untitled Image" }}
+                        </strong>
+
+                        <br>
+
+                        <small>
+                            {{ item.description|truncatechars:70|default:"No description" }}
+                        </small>
+
+                    </td>
+
+
+                    <!-- CONTENT TYPE -->
+
+                    <td>
+
+                        {% if item.content_type == 'banner' %}
+
+                            <span class="status-active">
+                                Homepage Banner
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-active">
+                                Gallery
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- DISPLAY ORDER -->
+
+                    <td>
+                        {{ item.sort_order }}
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% if item.is_active %}
+
+                            <span class="status-active">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-inactive">
+                                Inactive
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ACTIONS -->
+
+                    <td>
+
+                        <div class="admin-actions">
+
+
+                            <!-- EDIT -->
+
+                            <a href="{% url 'dashboard:edit_gallery_banner' item.id %}"
+                               class="action-btn toggle-btn">
+
+                                Edit
+
+                            </a>
+
+
+                            <!-- ACTIVATE / DEACTIVATE -->
+
+                            <form method="POST"
+                                  action="{% url 'dashboard:toggle_gallery_banner' item.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="action-btn toggle-btn">
+
+                                    {% if item.is_active %}
+                                        Deactivate
+                                    {% else %}
+                                        Activate
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+
+                            <!-- DELETE -->
+
+                            <form method="POST"
+                                  action="{% url 'dashboard:delete_gallery_banner' item.id %}"
+                                  onsubmit="return confirm('Are you sure you want to delete this image?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="action-btn delete-btn">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-admin-state">
+
+        <h4>No Images Found</h4>
+
+        <p>
+            No gallery images or homepage banners match
+            your current filters.
+        </p>
+
+        <a href="{% url 'dashboard:create_gallery_banner' %}"
+           class="create-btn">
+
+            + Add Your First Image
+
+        </a>
+
+    </div>
+
+
+    {% endif %}
+
+</div>
+{% elif active_tab == 'activity_logs' %}
+<!-- ACTIVITY LOGS -->
+
+<div class="user-management-header">
+    <div>
+        <h2>Activity Logs</h2>
+        <p>Monitor dashboard activities and administrator actions.</p>
+    </div>
+</div>
+
+<div class="analytics-grid activity-summary-grid">
+    <div class="analytics-card">
+        <span>Total Matching Activities</span>
+        <h2>{{ activity_logs_total }}</h2>
+        <small>Based on selected filters</small>
+    </div>
+
+    <div class="analytics-card">
+        <span>Current Page</span>
+        <h2>{{ activity_logs.number }}</h2>
+        <small>Page {{ activity_logs.number }} of {{ activity_logs.paginator.num_pages|default:1 }}</small>
+    </div>
+
+    <div class="analytics-card">
+        <span>Records Per Page</span>
+        <h2>15</h2>
+        <small>Activity records</small>
+    </div>
+</div>
+
+<div class="user-management-actions">
+    <form method="GET"
+          action="{% url 'dashboard:home' %}"
+          class="admin-create-form product-filter-form">
+
+        <input type="hidden" name="tab" value="activity_logs">
+
+        <div class="form-group">
+            <label>Search Activities</label>
+            <input type="text"
+                   name="q"
+                   value="{{ activity_search }}"
+                   placeholder="Search username, module or description">
+        </div>
+
+        <div class="form-group">
+            <label>Action</label>
+            <select name="action">
+                <option value="">All Actions</option>
+                <option value="created" {% if activity_action == 'created' %}selected{% endif %}>Created</option>
+                <option value="updated" {% if activity_action == 'updated' %}selected{% endif %}>Updated</option>
+                <option value="deleted" {% if activity_action == 'deleted' %}selected{% endif %}>Deleted</option>
+                <option value="login" {% if activity_action == 'login' %}selected{% endif %}>Login</option>
+                <option value="logout" {% if activity_action == 'logout' %}selected{% endif %}>Logout</option>
+                <option value="other" {% if activity_action == 'other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Module</label>
+            <input type="text"
+                   name="module"
+                   value="{{ activity_module }}"
+                   placeholder="Products, Categories, Offers...">
+        </div>
+
+        <div class="form-group">
+            <label>Date From</label>
+            <input type="date"
+                   name="date_from"
+                   value="{{ activity_date_from }}">
+        </div>
+
+        <div class="form-group">
+            <label>Date To</label>
+            <input type="date"
+                   name="date_to"
+                   value="{{ activity_date_to }}">
+        </div>
+
+        <div class="admin-actions">
+            <button type="submit" class="create-btn">Apply Filters</button>
+
+            <a href="{% url 'dashboard:home' %}?tab=activity_logs"
+               class="action-btn">Clear Filters</a>
+        </div>
+    </form>
+</div>
+
+<hr class="section-divider">
+
+<div class="manage-admins-section">
+    <h3>Activity History</h3>
+    <p>Latest dashboard activities are displayed first.</p>
+
+    {% if activity_logs %}
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Module</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for log in activity_logs %}
+                <tr>
+                    <td>
+                        {{ log.timestamp|date:"d M Y" }}<br>
+                        <small>{{ log.timestamp|date:"h:i A" }}</small>
+                    </td>
+
+                    <td>
+                        <strong>{{ log.user.username|default:"Deleted User" }}</strong>
+                    </td>
+
+                    <td>
+                        {% if log.action == 'created' %}
+                            <span class="status-active">Created</span>
+                        {% elif log.action == 'updated' %}
+                            <span class="status-active">Updated</span>
+                        {% elif log.action == 'deleted' %}
+                            <span class="status-inactive">Deleted</span>
+                        {% elif log.action == 'login' %}
+                            <span class="status-active">Login</span>
+                        {% elif log.action == 'logout' %}
+                            <span class="status-inactive">Logout</span>
+                        {% else %}
+                            {{ log.get_action_display }}
+                        {% endif %}
+                    </td>
+
+                    <td>{{ log.module }}</td>
+
+                    <td>{{ log.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if activity_logs.has_other_pages %}
+    <div class="admin-actions activity-pagination">
+
+        {% if activity_logs.has_previous %}
+        <a class="action-btn"
+           href="?tab=activity_logs&page=1&q={{ activity_search|urlencode }}&action={{ activity_action|urlencode }}&module={{ activity_module|urlencode }}&date_from={{ activity_date_from|urlencode }}&date_to={{ activity_date_to|urlencode }}">
+            First
+        </a>
+
+        <a class="action-btn"
+           href="?tab=activity_logs&page={{ activity_logs.previous_page_number }}&q={{ activity_search|urlencode }}&action={{ activity_action|urlencode }}&module={{ activity_module|urlencode }}&date_from={{ activity_date_from|urlencode }}&date_to={{ activity_date_to|urlencode }}">
+            Previous
+        </a>
+        {% endif %}
+
+        <span class="activity-page-info">
+            Page {{ activity_logs.number }} of {{ activity_logs.paginator.num_pages }}
+        </span>
+
+        {% if activity_logs.has_next %}
+        <a class="action-btn"
+           href="?tab=activity_logs&page={{ activity_logs.next_page_number }}&q={{ activity_search|urlencode }}&action={{ activity_action|urlencode }}&module={{ activity_module|urlencode }}&date_from={{ activity_date_from|urlencode }}&date_to={{ activity_date_to|urlencode }}">
+            Next
+        </a>
+
+        <a class="action-btn"
+           href="?tab=activity_logs&page={{ activity_logs.paginator.num_pages }}&q={{ activity_search|urlencode }}&action={{ activity_action|urlencode }}&module={{ activity_module|urlencode }}&date_from={{ activity_date_from|urlencode }}&date_to={{ activity_date_to|urlencode }}">
+            Last
+        </a>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="empty-admin-state">
+        <h4>No Activity Records Found</h4>
+        <p>Dashboard activities will appear here when users perform actions.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% elif active_tab == 'analytics' %}
+<!-- ANALYTICS DASHBOARD -->
+
+<div class="user-management-header">
+    <div>
+        <h2>Store Analytics</h2>
+        <p>Monitor your products, inventory and store activities.</p>
+    </div>
+</div>
+
+<div class="analytics-grid">
+
+    <a href="{% url 'dashboard:home' %}?tab=products"
+       class="analytics-card analytics-card-link">
+        <span>Total Products</span>
+        <h2>{{ analytics_total_products }}</h2>
+        <small>All products · View Products →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=products&status=active"
+       class="analytics-card analytics-card-link">
+        <span>Active Products</span>
+        <h2>{{ analytics_active_products }}</h2>
+        <small>Currently available · View Products →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=products&status=inactive"
+       class="analytics-card analytics-card-link">
+        <span>Inactive Products</span>
+        <h2>{{ analytics_inactive_products }}</h2>
+        <small>Disabled products · View Products →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=products"
+       class="analytics-card analytics-card-link">
+        <span>Total Stock</span>
+        <h2>{{ analytics_total_stock }}</h2>
+        <small>Total item quantity · View Products →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=products&stock=in_stock"
+       class="analytics-card analytics-card-link">
+        <span>In-Stock Products</span>
+        <h2>{{ analytics_in_stock }}</h2>
+        <small>Available inventory · View Products →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=products&stock=out_of_stock"
+       class="analytics-card analytics-card-link">
+        <span>Out-of-Stock Products</span>
+        <h2>{{ analytics_out_of_stock }}</h2>
+        <small>Stock unavailable · View Products →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=offers"
+       class="analytics-card analytics-card-link">
+        <span>Total Offers</span>
+        <h2>{{ analytics_total_offers }}</h2>
+        <small>All promotions · View Offers →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=offers&status=current"
+       class="analytics-card analytics-card-link">
+        <span>Current Offers</span>
+        <h2>{{ analytics_current_offers }}</h2>
+        <small>Currently valid · View Offers →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=offers&status=expired"
+       class="analytics-card analytics-card-link">
+        <span>Expired Offers</span>
+        <h2>{{ analytics_expired_offers }}</h2>
+        <small>Past validity · View Offers →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=pilgrim_combos&status=active"
+       class="analytics-card analytics-card-link">
+        <span>Active Combos</span>
+        <h2>{{ analytics_active_combos }}</h2>
+        <small>Available combos · View Combos →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=testimonials"
+       class="analytics-card analytics-card-link">
+        <span>Testimonials</span>
+        <h2>{{ analytics_total_testimonials }}</h2>
+        <small>Customer reviews · View Testimonials →</small>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}?tab=categories"
+       class="analytics-card analytics-card-link">
+        <span>Total Categories</span>
+        <h2>{{ analytics_total_categories }}</h2>
+        <small>Product collections · View Categories →</small>
+    </a>
+
+</div>
+
+<div class="manage-admins-section analytics-category-section">
+    <h3>Category-wise Product Analysis</h3>
+
+    {% if category_analytics %}
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Total Products</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for category in category_analytics %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'dashboard:home' %}?tab=products&category={{ category.id }}">
+                                    {{ category.name }}
+                                </a>
+                            </td>
+                            <td>{{ category.product_count }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-admin-state">
+            <h4>No Category Data</h4>
+            <p>Product category analytics will appear here.</p>
+        </div>
+    {% endif %}
+</div>
+
+{% elif active_tab == 'store_info' %}
+
+<!-- STORE INFORMATION MANAGEMENT -->
+
+<div class="user-management-header">
+    <div>
+        <h2>Store Information</h2>
+        <p>Manage your store details, contact information and online presence.</p>
+    </div>
+</div>
+
+<div class="user-management-actions">
+    <form method="POST"
+          action="{% url 'dashboard:save_store_information' %}"
+          enctype="multipart/form-data"
+          class="admin-create-form store-info-form">
+
+        {% csrf_token %}
+
+        {% for field in store_settings_form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="help-text">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="field-error">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if store_settings and store_settings.logo %}
+            <div class="category-image-preview">
+                <p>Current Store Logo</p>
+                <img src="{{ store_settings.logo.url }}"
+                     alt="Tharshika Silks Logo">
+            </div>
+        {% endif %}
+
+        <div class="category-image-preview"
+             id="storeLogoPreview"
+             hidden>
+            <p>Selected Logo Preview</p>
+            <img id="storeLogoPreviewImage"
+                 src=""
+                 alt="Selected store logo">
+        </div>
+
+        <div class="admin-actions">
+            <button type="submit" class="create-btn">
+                Save Store Information
+            </button>
+        </div>
+
+    </form>
+</div>
+
+            
+{% elif active_tab == 'dashboard' %}
+
+<!-- DASHBOARD QUICK ACTIONS -->
+
+<div class="dashboard-home-sections">
+
+    <div class="dashboard-section-heading">
+        <div>
+            <h2>Quick Actions</h2>
+            <p>Access your frequently used store management tools.</p>
+        </div>
+        <span class="dashboard-section-tag">STORE SHORTCUTS</span>
+    </div>
+
+    <div class="quick-actions-grid">
+
+        {% if request.user.is_superuser or 'products' in allowed_tabs %}
+        <a href="{% url 'dashboard:create_product' %}"
+           class="quick-action-card">
+            <span class="quick-action-icon">＋</span>
+            <span class="quick-action-text">
+                <strong>Add New Product</strong>
+                <small>Add products to your collection</small>
+            </span>
+            <span class="quick-action-arrow">→</span>
+        </a>
+        {% endif %}
+
+        {% if request.user.is_superuser or 'offers' in allowed_tabs %}
+        <a href="{% url 'dashboard:create_offer' %}"
+           class="quick-action-card">
+            <span class="quick-action-icon">✧</span>
+            <span class="quick-action-text">
+                <strong>Create New Offer</strong>
+                <small>Launch a store promotion</small>
+            </span>
+            <span class="quick-action-arrow">→</span>
+        </a>
+        {% endif %}
+
+        {% if request.user.is_superuser or 'pilgrim_combos' in allowed_tabs %}
+        <a href="{% url 'dashboard:create_combo' %}"
+           class="quick-action-card">
+            <span class="quick-action-icon">◇</span>
+            <span class="quick-action-text">
+                <strong>Add Yatra Combo</strong>
+                <small>Create a new product package</small>
+            </span>
+            <span class="quick-action-arrow">→</span>
+        </a>
+        {% endif %}
+
+        {% if request.user.is_superuser or 'categories' in allowed_tabs %}
+        <a href="{% url 'dashboard:home' %}?tab=categories"
+           class="quick-action-card">
+            <span class="quick-action-icon">▦</span>
+            <span class="quick-action-text">
+                <strong>Manage Categories</strong>
+                <small>Organise product collections</small>
+            </span>
+            <span class="quick-action-arrow">→</span>
+        </a>
+        {% endif %}
+
+        {% if request.user.is_superuser or 'analytics' in allowed_tabs %}
+        <a href="{% url 'dashboard:home' %}?tab=analytics"
+           class="quick-action-card">
+            <span class="quick-action-icon">▤</span>
+            <span class="quick-action-text">
+                <strong>View Analytics</strong>
+                <small>Monitor store performance</small>
+            </span>
+            <span class="quick-action-arrow">→</span>
+        </a>
+        {% endif %}
+
+        {% if request.user.is_superuser or 'store_info' in allowed_tabs %}
+        <a href="{% url 'dashboard:home' %}?tab=store_info"
+           class="quick-action-card">
+            <span class="quick-action-icon">⌂</span>
+            <span class="quick-action-text">
+                <strong>Store Information</strong>
+                <small>Update business details</small>
+            </span>
+            <span class="quick-action-arrow">→</span>
+        </a>
+        {% endif %}
+
+    </div>
+
+<!-- UPCOMING FEATURES -->
+
+<div class="upcoming-features-section">
+
+    <div class="upcoming-features-heading">
+        <div>
+            <span class="upcoming-eyebrow">WHAT'S COMING NEXT</span>
+            <h2>Upcoming Features</h2>
+            <p>Exciting tools and improvements planned for your store.</p>
+        </div>
+
+        <span class="coming-soon-main-badge">
+            FUTURE UPDATES
+        </span>
+    </div>
+
+    <div class="upcoming-features-grid">
+
+        <div class="upcoming-feature-card">
+            <div class="upcoming-feature-top">
+                <span class="upcoming-feature-icon">▤</span>
+                <span class="coming-soon-badge">Coming Soon</span>
+            </div>
+            <h3>Inventory Management</h3>
+            <p>Advanced stock monitoring, low-stock alerts and inventory reports.</p>
+            <div class="feature-progress">
+                <span></span>
+            </div>
+            <small>Stock Control</small>
+        </div>
+
+        <div class="upcoming-feature-card">
+            <div class="upcoming-feature-top">
+                <span class="upcoming-feature-icon">₹</span>
+                <span class="coming-soon-badge">Coming Soon</span>
+            </div>
+            <h3>Sales & Revenue Reports</h3>
+            <p>Track sales performance, revenue trends and business growth.</p>
+            <div class="feature-progress">
+                <span></span>
+            </div>
+            <small>Business Intelligence</small>
+        </div>
+
+        <div class="upcoming-feature-card">
+            <div class="upcoming-feature-top">
+                <span class="upcoming-feature-icon">◉</span>
+                <span class="coming-soon-badge">Coming Soon</span>
+            </div>
+            <h3>Customer Management</h3>
+            <p>Manage customer profiles, purchase history and interactions.</p>
+            <div class="feature-progress">
+                <span></span>
+            </div>
+            <small>Customer Experience</small>
+        </div>
+
+        {% if request.user.is_superuser %}
+        <div class="upcoming-feature-card">
+            <div class="upcoming-feature-top">
+                <span class="upcoming-feature-icon">♙</span>
+                <span class="coming-soon-badge">Coming Soon</span>
+            </div>
+            <h3>Admin Performance</h3>
+            <p>Monitor Shop Admin activities, productivity and account history.</p>
+            <div class="feature-progress">
+                <span></span>
+            </div>
+            <small>Administration</small>
+        </div>
+        {% endif %}
+
+        <div class="upcoming-feature-card">
+            <div class="upcoming-feature-top">
+                <span class="upcoming-feature-icon">✉</span>
+                <span class="coming-soon-badge">Coming Soon</span>
+            </div>
+            <h3>Customer Enquiries</h3>
+            <p>Manage customer enquiries, follow-ups and communication.</p>
+            <div class="feature-progress">
+                <span></span>
+            </div>
+            <small>Communication</small>
+        </div>
+
+        <div class="upcoming-feature-card">
+            <div class="upcoming-feature-top">
+                <span class="upcoming-feature-icon">⌑</span>
+                <span class="coming-soon-badge">Coming Soon</span>
+            </div>
+            <h3>Advanced Reports</h3>
+            <p>Explore detailed business insights and downloadable reports.</p>
+            <div class="feature-progress">
+                <span></span>
+            </div>
+            <small>Analytics</small>
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+
+
+{% elif active_tab == 'profile_security' %}
+
+<section class="profile-security-page">
+
+    <div class="page-header">
+        <div>
+            <h2>Profile & Security</h2>
+            <p>Manage your personal information and account security.</p>
+        </div>
+    </div>
+
+    <div class="profile-security-grid">
+
+        <!-- ACCOUNT INFORMATION -->
+        <div class="dashboard-card profile-info-card">
+
+            <h3>Account Information</h3>
+
+            <div class="profile-account-details">
+
+                <div class="profile-avatar-large">
+                    {% if user_profile.profile_image %}
+                        <img src="{{ user_profile.profile_image.url }}"
+                             alt="{{ request.user.username }} profile"
+                             class="profile-image-display">
+                    {% else %}
+                        {{ request.user.username|first|upper }}
+                    {% endif %}
+                </div>
+
+                <h3>{{ request.user.get_full_name|default:request.user.username }}</h3>
+
+                {% if request.user.is_superuser %}
+                    <span class="profile-role-badge">Super Admin</span>
+                {% else %}
+                    <span class="profile-role-badge">Shop Admin</span>
+                {% endif %}
+
+            </div>
+
+            <div class="profile-detail-row">
+                <span>Username</span>
+                <strong>{{ request.user.username }}</strong>
+            </div>
+
+            <div class="profile-detail-row">
+                <span>Email</span>
+                <strong>{{ request.user.email|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="profile-detail-row">
+                <span>Account Status</span>
+                {% if request.user.is_active %}
+                    <strong class="account-active">Active</strong>
+                {% else %}
+                    <strong class="account-inactive">Inactive</strong>
+                {% endif %}
+            </div>
+
+            <div class="profile-detail-row">
+                <span>Last Login</span>
+                <strong>
+                    {% if request.user.last_login %}
+                        {{ request.user.last_login|date:"d M Y, h:i A" }}
+                    {% else %}
+                        First Login
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="profile-detail-row">
+                <span>Account Created</span>
+                <strong>{{ request.user.date_joined|date:"d M Y" }}</strong>
+            </div>
+
+        </div>
+
+
+
+        <!-- PERSONAL INFORMATION -->
+        <div class="dashboard-card profile-form-card">
+
+            <h3>Personal Information</h3>
+
+            {% if request.user.is_superuser %}
+
+                <p>Update your account details below.</p>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="profile">
+<div class="form-group profile-upload-group">
+    <label>Profile Picture</label>
+
+    <div class="profile-crop-upload" data-profile-crop>
+        <div class="profile-crop-current">
+            {% if user_profile.profile_image %}
+                <img
+                    src="{{ user_profile.profile_image.url }}"
+                    alt="Current Profile Picture"
+                    class="profile-crop-preview"
+                    data-crop-preview
+                >
+            {% else %}
+                <div class="profile-crop-placeholder" data-crop-placeholder>
+                    {{ request.user.username|first|upper }}
+                </div>
+                <img class="profile-crop-preview" data-crop-preview hidden>
+            {% endif %}
+        </div>
+
+        {{ profile_form.profile_image }}
+
+        <p class="field-help">
+            Select a photo to crop and preview before saving.
+        </p>
+        <div class="profile-remove-option">
+            {{ profile_form.remove_profile_image }}
+            <label for="{{ profile_form.remove_profile_image.id_for_label }}">
+                Remove Current Profile Picture
+            </label>
+        </div>
+
+        {% for error in profile_form.profile_image.errors %}
+            <small class="field-error">{{ error }}</small>
+        {% endfor %}
+    </div>
+</div>
+
+                        {% for field in profile_form %}
+                            {% if field.name != 'profile_image' and field.name != 'remove_profile_image' %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+                            {% endif %}
+                    {% endfor %}
+
+                    <button type="submit" class="action-btn">
+                        Save Profile
+                    </button>
+                </form>
+
+            {% else %}
+
+                <p>Your personal information is available for viewing only.</p>
+
+                <div class="profile-detail-row">
+                    <span>First Name</span>
+                    <strong>{{ request.user.first_name|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="profile-detail-row">
+                    <span>Last Name</span>
+                    <strong>{{ request.user.last_name|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="profile-detail-row">
+                    <span>Email Address</span>
+                    <strong>{{ request.user.email|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="profile-admin-notice">
+                    <strong>Need to update your details?</strong>
+                    <p>Please contact your Super Admin to request changes to your personal information.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- PASSWORD CHANGE - SUPER ADMIN ONLY -->
+        {% if request.user.is_superuser %}
+
+        <div class="dashboard-card profile-form-card">
+
+            <h3>Change Password</h3>
+            <p>Use your current password to create a new password.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="password">
+
+                {% for field in password_form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        <div class="password-input-wrapper">
+                            {{ field }}
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                data-target="{{ field.id_for_label }}">
+                                <span class="eye-show">Show</span>
+                                <span class="eye-hide" hidden>Hide</span>
+                            </button>
+                        </div>
+
+                        {% if field.help_text %}
+                            <small class="field-help">
+                                {{ field.help_text|safe }}
+                            </small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                {% if password_form.non_field_errors %}
+                    {% for error in password_form.non_field_errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="action-btn">
+                    Update Password
+                </button>
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% if not request.user.is_superuser %}
+    <div class="profile-admin-notice">
+        <strong>Account Security</strong>
+        <p>Password changes are managed by your Super Admin. Please contact your administrator if you need a password update.</p>
+    </div>
+    {% endif %}
+
+</section>
+
+
+{% else %}
+
+<div>
+    <h2>Store Management</h2>
+    <p>Your dashboard modules will appear here.</p>
+</div>
+
+{% endif %}
+
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 Tharshika Silks. All rights reserved.
+        </footer>
+
+    </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+
+<script>
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("profileCropModal");
+    const cropImage = document.getElementById("profileCropImage");
+
+    const closeBtn = document.getElementById("closeProfileCrop");
+    const cancelBtn = document.getElementById("cancelProfileCrop");
+    const applyBtn = document.getElementById("applyProfileCrop");
+
+    const zoomInBtn = document.getElementById("zoomInCrop");
+    const zoomOutBtn = document.getElementById("zoomOutCrop");
+    const rotateBtn = document.getElementById("rotateCrop");
+
+    let cropper = null;
+    let activeInput = null;
+    let activePreview = null;
+    let activePlaceholder = null;
+    let originalFile = null;
+    let imageUrl = null;
+
+    function closeCropModal(clearSelection = false) {
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
+
+        if (imageUrl) {
+            URL.revokeObjectURL(imageUrl);
+            imageUrl = null;
+        }
+
+        if (clearSelection && activeInput) {
+            activeInput.value = "";
+        }
+
+        modal.hidden = true;
+        activeInput = null;
+        activePreview = null;
+        activePlaceholder = null;
+        originalFile = null;
+    }
+
+    function openCropModal(input) {
+        const file = input.files && input.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image file.");
+            input.value = "";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            alert("Please select an image smaller than 10 MB.");
+            input.value = "";
+            return;
+        }
+
+        const container = input.closest("[data-profile-crop]");
+
+        if (!container) return;
+
+        activeInput = input;
+        originalFile = file;
+        activePreview = container.querySelector("[data-crop-preview]");
+        activePlaceholder = container.querySelector("[data-crop-placeholder]");
+
+        imageUrl = URL.createObjectURL(file);
+
+        cropImage.onload = function () {
+            modal.hidden = false;
+
+            if (cropper) {
+                cropper.destroy();
+            }
+
+            cropper = new Cropper(cropImage, {
+                aspectRatio: 1,
+                viewMode: 1,
+                dragMode: "move",
+                autoCropArea: 0.8,
+                responsive: true,
+                background: false,
+                guides: true,
+                center: true,
+                movable: true,
+                zoomable: true,
+                rotatable: true,
+                scalable: false,
+                cropBoxMovable: true,
+                cropBoxResizable: true,
+                minCropBoxWidth: 100,
+                minCropBoxHeight: 100
+            });
+        };
+
+        cropImage.src = imageUrl;
+    }
+
+    document.querySelectorAll(".profile-upload-input").forEach(function (input) {
+        input.addEventListener("change", function () {
+            openCropModal(this);
+        });
+    });
+
+    zoomInBtn.addEventListener("click", function () {
+        if (cropper) cropper.zoom(0.1);
+    });
+
+    zoomOutBtn.addEventListener("click", function () {
+        if (cropper) cropper.zoom(-0.1);
+    });
+
+    rotateBtn.addEventListener("click", function () {
+        if (cropper) cropper.rotate(90);
+    });
+
+    function cancelCrop() {
+        closeCropModal(true);
+    }
+
+    closeBtn.addEventListener("click", cancelCrop);
+    cancelBtn.addEventListener("click", cancelCrop);
+
+    applyBtn.addEventListener("click", function () {
+        if (!cropper || !activeInput) return;
+
+        const canvas = cropper.getCroppedCanvas({
+            width: 512,
+            height: 512,
+            imageSmoothingEnabled: true,
+            imageSmoothingQuality: "high"
+        });
+
+        if (!canvas) {
+            alert("Unable to crop this image. Please try again.");
+            return;
+        }
+
+        canvas.toBlob(function (blob) {
+            if (!blob) {
+                alert("Unable to process the cropped image.");
+                return;
+            }
+
+            const croppedFile = new File(
+                [blob],
+                "profile-picture.jpg",
+                {
+                    type: "image/jpeg",
+                    lastModified: Date.now()
+                }
+            );
+
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(croppedFile);
+
+            activeInput.files = dataTransfer.files;
+
+            if (activePreview) {
+                activePreview.src = URL.createObjectURL(croppedFile);
+                activePreview.hidden = false;
+                activePreview.style.display = "block";
+            }
+
+            if (activePlaceholder) {
+                activePlaceholder.hidden = true;
+                activePlaceholder.style.display = "none";
+            }
+
+            const removeCheckbox = activeInput
+                .closest("form")
+                .querySelector("#id_remove_profile_image");
+
+            if (removeCheckbox) {
+                removeCheckbox.checked = false;
+            }
+
+            closeCropModal(false);
+
+        }, "image/jpeg", 0.92);
+    });
+
+    // Remove existing Shop Admin profile picture
+    document.querySelectorAll("#id_remove_profile_image").forEach(function (checkbox) {
+        checkbox.addEventListener("change", function () {
+            if (!this.checked) return;
+
+            const container = this.closest("[data-profile-crop]");
+            if (!container) return;
+
+            const input = container.querySelector(".profile-upload-input");
+            const preview = container.querySelector("[data-crop-preview]");
+            const placeholder = container.querySelector("[data-crop-placeholder]");
+
+            if (input) input.value = "";
+
+            if (preview) {
+                preview.hidden = true;
+                preview.style.display = "none";
+            }
+
+            if (placeholder) {
+                placeholder.hidden = false;
+                placeholder.style.display = "";
+            }
+                    });
+                });
+            });
+
+</script>
+
+<script src="{% static 'dashboard/js/category-preview.js' %}"></script>
+<script src="{% static 'dashboard/js/gallery-preview.js' %}"></script>
+
+
+<div class="profile-crop-modal" id="profileCropModal" hidden>
+    <div class="profile-crop-dialog">
+        <div class="profile-crop-header">
+            <div>
+                <h3>Adjust Profile Picture</h3>
+                <p>Position and crop your image.</p>
+            </div>
+            <button type="button" id="closeProfileCrop">✕</button>
+        </div>
+
+        <div class="profile-crop-workspace">
+            <img id="profileCropImage" alt="Image to crop">
+        </div>
+
+        <div class="profile-crop-controls">
+            <button type="button" id="zoomOutCrop">−</button>
+            <button type="button" id="zoomInCrop">+</button>
+            <button type="button" id="rotateCrop">↻ Rotate</button>
+        </div>
+
+        <div class="profile-crop-actions">
+            <button type="button" id="cancelProfileCrop">Cancel</button>
+            <button type="button" id="applyProfileCrop">Use This Photo</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

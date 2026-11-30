@@ -148,10 +148,34 @@ em {
     visibility .7s var(--ease);
 }
 
-.loader-mark {
-  color: var(--gold2);
-  font: 600 36px var(--serif);
-  letter-spacing: 7px;
+.loader-logo {
+    display: block;
+    width: 180px;
+    max-width: 70vw;
+    max-height: 110px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    animation: loaderLogoReveal 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes loaderLogoReveal {
+    from {
+        opacity: 0.75;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .loader-logo {
+        width: 145px;
+        max-height: 90px;
+    }
 }
 
 .loader-line {
@@ -6113,4 +6137,329 @@ em {
     .offer-gift-card .gift-offer-content {
         padding: 20px;
     }
+}
+
+/* ==========================================
+   THARSHIKA SILKS - GALLERY
+   Premium Ivory / Maroon / Gold
+========================================== */
+
+/* Homepage Gallery */
+
+.gallery-section {
+    background: #fbf7f0;
+    overflow: hidden;
+}
+
+.gallery-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.gallery-preview-card {
+    position: relative;
+    display: block;
+    height: 340px;
+    overflow: hidden;
+    background: #e8dcc8;
+    border: 1px solid rgba(201, 162, 74, .35);
+}
+
+.gallery-preview-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.22, .8, .2, 1);
+}
+
+.gallery-preview-card:hover img {
+    transform: scale(1.07);
+}
+
+.gallery-preview-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: rgba(42, 16, 21, .35);
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+
+.gallery-preview-overlay i {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 50%;
+}
+
+.gallery-preview-card:hover .gallery-preview-overlay {
+    opacity: 1;
+}
+
+.gallery-mobile-link {
+    display: none;
+    text-align: center;
+    margin-top: 30px;
+}
+
+
+/* Gallery Page Hero */
+
+.gallery-page-hero {
+    position: relative;
+    padding: 110px 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 30%,
+            rgba(201,162,74,.16), transparent 30%),
+        linear-gradient(120deg, #230c12, #581326 65%, #2a1015);
+    color: #fff;
+    text-align: center;
+}
+
+.gallery-page-hero .eyebrow {
+    justify-content: center;
+    color: var(--gold2);
+}
+
+.gallery-page-hero h1 {
+    margin: 20px 0;
+    font: 500 clamp(48px, 7vw, 82px)/.98 var(--serif);
+}
+
+.gallery-page-hero h1 em {
+    color: var(--gold2);
+}
+
+.gallery-page-hero p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #e2d2cc;
+    font-size: 15px;
+}
+
+
+/* Gallery Page Grid */
+
+.gallery-page-section {
+    background: var(--ivory);
+}
+
+.gallery-full-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 22px;
+}
+
+.gallery-full-card {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #eadcc8;
+    box-shadow: 0 8px 25px rgba(42,16,21,.04);
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.gallery-full-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(42,16,21,.11);
+}
+
+.gallery-full-image {
+    height: 350px;
+    overflow: hidden;
+    background: #e8dcc8;
+}
+
+.gallery-full-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.gallery-full-card:hover .gallery-full-image img {
+    transform: scale(1.05);
+}
+
+.gallery-full-content {
+    padding: 20px;
+}
+
+.gallery-full-content h3 {
+    margin: 0 0 8px;
+    color: var(--maroon);
+    font: 600 25px var(--serif);
+}
+
+.gallery-full-content p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* Empty Gallery */
+
+.gallery-empty-state {
+    padding: 75px 20px;
+    text-align: center;
+    border: 1px dashed #d8c49f;
+    background: #fffaf2;
+}
+
+.gallery-empty-state i {
+    color: var(--gold);
+    font-size: 42px;
+}
+
+.gallery-empty-state h3 {
+    color: var(--maroon);
+    font: 600 30px var(--serif);
+}
+
+.gallery-empty-state p {
+    color: var(--muted);
+}
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .gallery-preview-grid,
+    .gallery-full-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-preview-card {
+        height: 300px;
+    }
+
+    .gallery-full-image {
+        height: 320px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .gallery-preview-card {
+        height: 220px;
+    }
+
+    .gallery-section .split-heading {
+        display: block;
+    }
+
+    .gallery-section .split-heading > .text-link {
+        display: none;
+    }
+
+    .gallery-mobile-link {
+        display: block;
+    }
+
+    .gallery-full-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .gallery-full-image {
+        height: 360px;
+    }
+
+    .gallery-page-hero {
+        padding: 80px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-preview-card img,
+    .gallery-full-card,
+    .gallery-full-image img {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   GALLERY IMAGE HOVER BUTTON
+   Premium Gold CTA
+========================================== */
+
+.gallery-preview-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    background: rgba(35, 12, 18, 0.48);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.gallery-preview-overlay > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 145px;
+    padding: 13px 25px;
+    border: 1px solid #d5b15e;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #e4c477, #c69a3e);
+    color: #351019;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+    transform: translateY(15px);
+    transition: transform 0.4s ease, box-shadow 0.3s ease;
+}
+
+.gallery-preview-overlay i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 13px;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.gallery-preview-card:hover .gallery-preview-overlay {
+    opacity: 1;
+}
+
+.gallery-preview-card:hover .gallery-preview-overlay > span {
+    transform: translateY(0);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-preview-card:hover .gallery-preview-overlay i {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.gallery-preview-card:focus-visible .gallery-preview-overlay {
+    opacity: 1;
+}
+
+.gallery-preview-card:focus-visible .gallery-preview-overlay > span {
+    transform: translateY(0);
 }
