@@ -29,3 +29,6 @@ htmlcov/
 .DS_Store
 .idea/
 .vscode/
+# Allow public deployment media files
+!static/media/
+!static/media/**

@@ -200,7 +200,7 @@ STORAGES = {
 # MEDIA FILES
 # --------------------------------------------------
 
-MEDIA_URL = "/media/"
+MEDIA_URL = "/static/media/" if IS_RENDER else "/media/"
 
 MEDIA_ROOT = Path(
     os.environ.get(
