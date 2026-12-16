@@ -1,116 +1,213 @@
-# Tharshika Silks
+# THARSHIKA SILKS
+### Website & Store Management System
 
-A Django-based storefront project for Tharshika Silks, with a customer-facing catalogue and a staff dashboard.
+A complete digital platform for **Tharshika Silks**, Uchipuli, Ramanathapuram, Tamil Nadu.
 
-## Features in the current source
+The project includes a Django-powered dynamic website, an administration dashboard for store management, and a separate responsive static website for customers.
 
-### Storefront
-- Home page with featured categories, products, offers, combos, and testimonials
-- Product collections with text search, category and fabric filters, and sorting
-- Product detail pages and similar-product suggestions
-- Offers and combo listings
-- Gallery and contact pages
+---
 
-### Staff dashboard
-- Dashboard login and profile/security pages
-- Product and category management
-- Offer, combo, and testimonial management
-- Gallery banner management
-- Store information and dashboard permission management
+## 🌐 Live Websites & Access
 
-## Tech stack
+| Platform | Description | Status |
+|---|---|---|
+| [Dynamic Website](https://tharshikasilks.onrender.com/) | Customer-facing dynamic website | Live on Render |
+| [Admin Dashboard](https://tharshikasilks.onrender.com/dashboard/) | Store administration and management | Live – Login Required |
+| [Admin Login](https://tharshikasilks.onrender.com/dashboard/login/) | Secure administrator login | Live |
+| [Static Website](https://ajayvarmanm.github.io/tharshika-silks/) | Responsive static website preview | Live on GitHub Pages |
+| Vercel Website | Static website production deployment | Coming Soon |
+| Custom Domain | Custom domain configuration | Pending |
+
+**Explore the websites directly using the live links above.**
+
+---
+
+## 1. Dynamic Website
+
+**Framework:** Django
+
+The dynamic website provides an online storefront and a centralized store management system.
+
+### Customer Website Features
+
+- Homepage with featured products and collections.
+- Product catalogue and category-based browsing.
+- Product search and filtering.
+- Fabric filters and product sorting.
+- Product detail pages and similar product suggestions.
+- Offers and promotional listings.
+- Yatra and devotional product combos.
+- Customer testimonials.
+- Gallery and store information.
+- Contact information and store directions.
+- WhatsApp and telephone integration.
+
+### Administration Dashboard
+
+The administration panel provides centralized management of store operations.
+
+| Module | Description |
+|---|---|
+| Dashboard | Store overview and quick actions |
+| Products | Manage store products |
+| Categories | Organize product categories |
+| Offers & Promotions | Create and manage promotions |
+| Yatra Combos | Manage devotional and travel combinations |
+| Testimonials | Manage customer reviews and testimonials |
+| Gallery & Banners | Manage store images and banners |
+| Store Information | Manage store details |
+| Analytics | Store analytics |
+| User Management | Manage administration users |
+| Activity Logs | Monitor administrative activities |
+| Profile & Security | Administrator profile and security settings |
+
+### Dashboard Access
+
+- [Open Administration Dashboard](https://tharshikasilks.onrender.com/dashboard/)
+- [Open Admin Login](https://tharshikasilks.onrender.com/dashboard/login/)
+
+*Dashboard access requires authorized login credentials.*
+
+---
+
+## 2. Static Website
+
+**Technologies:** HTML5, CSS3 and JavaScript
+
+A separate responsive website developed for a lightweight and user-friendly customer browsing experience.
+
+### Website Pages
+
+| Page | Description |
+|---|---|
+| Home | Brand introduction and featured collections |
+| About Us | Store story and brand identity |
+| Collections | Product collections and catalogue |
+| Visit Us | Store location, contact details and directions |
+
+### Features
+
+- Responsive desktop and mobile layouts.
+- Men's, Women's and Kids' collections.
+- Product catalogue and category navigation.
+- Search and category filters.
+- Sticky mobile collection filters.
+- Product and collection imagery.
+- Customer testimonials.
+- Store location and Google Maps integration.
+- Mobile-friendly location card.
+- WhatsApp and telephone contact links.
+- Animated visual elements.
+- SEO-friendly page titles, descriptions and heading structure.
+
+### Static Website Preview
+
+[Visit the Static Website](https://ajayvarmanm.github.io/tharshika-silks/)
+
+---
+
+## 3. Project Screenshots
+
+### Dynamic Website
+
+![Dynamic Website](docs/screenshots/dynamic-homepage.png)
+
+### Administration Dashboard
+
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Admin Login
+
+![Admin Login](docs/screenshots/admin-login.png)
+
+### Static Website
+
+![Static Website](docs/screenshots/static-homepage.png)
+
+### Mobile Responsive Website
+
+![Mobile Website](docs/screenshots/static-mobile.png)
+
+---
+
+## 4. Technology Stack
+
+### Dynamic Website
 
 - Python
 - Django
-- SQLite for local development in the current settings
-- HTML, CSS, and JavaScript
+- HTML5
+- CSS3
+- JavaScript
+- SQLite for local development
 - Pillow for image handling
 
-## Repository structure
+### Static Website
 
-```text
-tharshika_silks/
-  settings.py
-  urls.py
-  asgi.py
-  wsgi.py
-dashboard/
-store/
-  migrations/
-templates/
-  dashboard/
-  store/
-static/
-  dashboard/
-  store/
-manage.py
-requirements.txt
-```
+- HTML5
+- CSS3
+- JavaScript
+- GSAP
+- Google Fonts
+- Font Awesome
 
-## Run locally
+### Hosting & Version Control
 
-1. Clone the repository:
+- GitHub – Source code and branch management
+- Render – Dynamic website hosting
+- GitHub Pages – Static website preview
+- Vercel – Planned static website deployment
 
-   ```bash
-   git clone https://github.com/ajayvarmanm/tharshika-silks.git
-   cd tharshika-silks
-   ```
+---
 
-2. Create and activate a virtual environment:
+## 5. Git Branch Strategy
 
-   ```bash
-   python -m venv .venv
-   ```
+The repository uses separate branches to manage the dynamic application, Render deployment and static website.
 
-   Windows PowerShell:
+| Branch | Purpose |
+|---|---|
+| `main` | Primary Django application source |
+| `render-deployment` | Dynamic website deployment on Render |
+| `static-website-tharshikasilks` | Static website and GitHub Pages deployment workflow |
 
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
+The static website is maintained separately inside the `static-website/` directory.
 
-   macOS/Linux:
+This structure keeps the Django application and static website deployment work separate.
 
-   ```bash
-   source .venv/bin/activate
-   ```
+---
 
-3. Install dependencies:
+## 6. Deployment Status & Future Enhancements
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+### Completed
 
-4. Create your local environment file:
+- Dynamic Django website developed and deployed on Render.
+- Administration dashboard developed and deployed.
+- Store management modules implemented.
+- Static website developed.
+- Static website uploaded to GitHub.
+- GitHub Pages deployment configured.
+- Desktop and mobile website testing completed.
+- Website navigation, images and contact integrations tested.
 
-   ```bash
-   cp .env.example .env
-   ```
+### Pending
 
-   On Windows PowerShell, use `Copy-Item .env.example .env`. Replace the placeholder `DJANGO_SECRET_KEY` with a new random secret. Never commit `.env`.
+- Vercel production deployment for the static website.
+- Custom domain purchase and configuration.
+- Persistent production database configuration and verification.
+- Production media storage configuration and verification.
 
-5. Apply migrations and start Django:
+**Infrastructure Note:** SQLite is used for local development. A persistent production database and production media-storage configuration remain to be completed or verified for long-term data persistence.
 
-   ```bash
-   python manage.py migrate
-   python manage.py runserver
-   ```
+---
 
-6. Open `http://127.0.0.1:8000/` in your browser.
+## 7. Security & Project Ownership
 
-## Media and database files
+- Administration access is restricted to authorized users.
+- Credentials, passwords, API keys and secret keys are not included in this repository documentation.
+- Production security settings must be maintained appropriately.
+- No open-source license has been added.
 
-The repository intentionally excludes the local SQLite database, uploaded media, environment secrets, and virtual environments. These files may contain private user information or environment-specific data. For a deployment, configure a production database and a persistent media-storage service separately.
+**Project:** Tharshika Silks  
+**Location:** Uchipuli, Ramanathapuram, Tamil Nadu, India.
 
-## Deployment
-
-Render deployment configuration and production-specific instructions will be documented after the deployment setup has been tested. Do not use the local development settings as production settings.
-
-## Security notes
-
-- Keep `.env`, passwords, API keys, secret keys, and database backups out of Git.
-- Use a fresh production `DJANGO_SECRET_KEY` and set `DEBUG=False` in production.
-- Configure production `ALLOWED_HOSTS`, CSRF trusted origins, HTTPS, database, static files, and media storage before deployment.
-
-## License
-
-No open-source license has been added. All rights remain with the project owner unless a license is specified.
+All rights reserved by the project owner.
