@@ -1131,3 +1131,10 @@
         scroll-snap-align: start;
     }
 }
+/* FIX: KEEP COLLECTION HERO BUTTONS VISIBLE */
+
+.collections-hero-actions,
+.collections-hero-actions a {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
